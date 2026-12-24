@@ -121,8 +121,9 @@ gantt
 ## 6. GitHub 仓库与 Project 看板约定
 
 - **仓库结构**：`README.md`（项目说明 + 角色分工表 + 快速开始）/ `docs/`（接口、计划、测试、手册）/ 源码（扁平化放在根目录）/ `cad/`（pyautocad 脚本与图纸）/ `tests/`（离线测试）。
-- **Project 看板列**：`待办 Todo` → `进行中 In Progress` → `待评审 Review` → `已完成 Done`。
-- **任务卡片**：每个 WBS 任务对应一张 Issue（标题带 WBS 编号，如 `[1.3] 模块接口设计与冻结`），标签为角色（`role:组长`、`role:CAD`、`role:Python`、`role:文档`）和里程碑（`M1`–`M4`）。
+- **Project 看板**：<https://github.com/users/lijunlin2026/projects/1>（公开），列为 `待办 Todo` → `进行中 In Progress` → `已完成 Done`，自定义字段 `工时(h)`。
+- **任务卡片**：每个 WBS 任务对应一张 Issue（标题带 WBS 编号，如 `[1.3] 模块接口设计并冻结接口文档…`），标签为角色（`role:组长`、`role:CAD`、`role:Python`、`role:文档`）和里程碑（`M1`–`M4`），看板 15 张卡片已全部建立。
+- **里程碑**：GitHub 仓库 `Issues → Milestones` 中已建立 4 个里程碑（M1–M4）。
 - **提交规约**：`git commit -m "类型: 说明"`（如 `feat: 新增 A* 路径规划`、`docs: 更新测试报告`）；每天至少提交一次，禁止只放在自己电脑上。
 - **组员加入**：组长在仓库 `Settings → Collaborators` 输入组员 GitHub 用户名邀请，组员在邮箱或 GitHub 通知里点接受。
 
@@ -143,10 +144,12 @@ gantt
 
 ## 8. 项目计划提交清单
 
-- [x] GitHub 仓库链接（见 README 顶部）
+- [x] GitHub 仓库链接：<https://github.com/lijunlin2026/digital-twin-workshop>
+- [x] GitHub Project 看板：<https://github.com/users/lijunlin2026/projects/1>（公开，15 张任务卡片 + 4 个里程碑）
 - [x] WBS 截图：`docs/WBS.png`（本文件顶部已嵌入）
 - [x] 角色分工表：本文件第 1 节 / README 第 5 节
 - [x] WBS 任务表（15 个任务）、里程碑（4 个）、工时估算：本文件第 2–5 节
 - [x] 项目计划文档：`docs/08_WBS与项目计划.md`（本文件）
+- [ ] 邀请组员加入仓库（待组员 GitHub 用户名确定后由组长在 `Settings → Collaborators` 完成）
 
 > 生成/更新 WBS 图的脚本：`docs/make_wbs_png.py`（运行 `python docs/make_wbs_png.py` 即可重新生成 `docs/WBS.png`）。

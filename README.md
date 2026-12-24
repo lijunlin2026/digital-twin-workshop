@@ -202,7 +202,7 @@ digital-twin-workshop/
 
 - **WBS 任务表（15 个任务，含工时估算与依赖）**：[`docs/08_WBS与项目计划.md`](docs/08_WBS与项目计划.md)
 - **WBS 图（PNG）**：[`docs/WBS.png`](docs/WBS.png)　｜　重新生成：`python docs\make_wbs_png.py`
-- **GitHub Project 看板**：<https://github.com/OWNER/digital-twin-workshop/projects>（待办 / 进行中 / 待评审 / 已完成；每个 WBS 任务一张 Issue 卡片）
+- **GitHub Project 看板**：<https://github.com/users/lijunlin2026/projects/1>（公开看板；待办 Todo → 进行中 In Progress → 已完成 Done；15 张任务卡片对应 15 个 WBS 任务，含 4 个里程碑和"工时(h)"字段）
 
 ---
 
