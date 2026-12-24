@@ -1,0 +1,4 @@
+# CAD 建模负责人专用依赖（可选）：用 pyautocad 控制真实 AutoCAD 建模
+# 安装：.\.venv\Scripts\python.exe -m pip install -r requirements-cad.txt
+# 没有 AutoCAD 的同学可以不装：仓库里已经带了现成的 workshop.dxf，直接用即可。
+pyautocad>=0.2.0

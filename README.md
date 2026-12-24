@@ -1,0 +1,286 @@
+# 数字孪生车间 —— 路径规划（ezdxf + MQTT + A* + 仪表板）
+
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![ezdxf](https://img.shields.io/badge/ezdxf-1.4.5-2F6F9F)](https://ezdxf.readthedocs.io/)
+[![MQTT](https://img.shields.io/badge/MQTT-Mosquitto%202.x-660066?logo=eclipsemosquitto&logoColor=white)](https://mosquitto.org/)
+[![Tests](https://img.shields.io/badge/离线测试-16%20通过%20%2F%200%20失败-2EA44F)](tests/test_offline.py)
+[![Course](https://img.shields.io/badge/课程-智能制造工程技术%20期末项目-F59E0B)](docs/08_WBS与项目计划.md)
+
+**GitHub 仓库地址**：<https://github.com/lijunlin2026/digital-twin-workshop>
+
+> 职业本科《智能制造工程技术》期末综合项目 · 小组作业
+>
+> 一句话说明：**在电脑里造一个"虚拟车间"，小车在里面自己找路走，走的过程实时显示在仪表板上。**
+> 这就是题目里"数字空间可反向控制物理设备"的意思——仪表板下发目标，车执行，车把状态回传，形成一个闭环。
+
+---
+
+## 1. 项目演示
+
+![程序正常运行截图](docs/程序正常运行截图.png)
+
+- 仪表板（数字空间）：显示栅格地图、设备、小车位置与朝向、行驶轨迹、电量、状态表和日志。
+- 用鼠标**点地图** → 下发目标 → 小车自动绕开设备走过去，轨迹实时画出来。
+- 实测数据：离线测试 **16 通过 / 0 失败**；A* 单次规划路径约 **19.09 m**；MQTT 端到端延迟 **0.5–1.0 ms**；状态上报约 **4.6 Hz**。
+
+---
+
+## 2. 系统架构与数据流
+
+```mermaid
+flowchart LR
+    DX[① 车间图纸 workshop.dxf<br/>AutoCAD / ezdxf] --> GM[② grid_map.py<br/>栅格地图 0.2 m/格]
+    GM --> AS[③ astar.py<br/>A* 八方向 + 视线剪枝]
+    DB[⑤ 仪表板 app.py<br/>数字空间] -- "dtw/agv/{id}/cmd/goal" --> MQ[(④ MQTT 消息总线<br/>Mosquitto :1883)]
+    MQ -- "cmd / mode" --> AGV[仿真小车 agv_sim.py<br/>物理设备]
+    AGV --> AS
+    AS -- 航点序列 --> AGV
+    AGV -- "dtw/agv/{id}/state 5 Hz" --> MQ
+    MQ -- state / event --> DB
+```
+
+| 步骤 | 方向 | 内容 | 负责角色 |
+|---|---|---|---|
+| 1 | 图纸 → 地图 | 读 DXF 的墙 / 设备，栅格化成 0.2 m/格的通行地图 | CAD 建模负责人 |
+| 2 | 仪表板 → 小车 | `dtw/agv/agv01/cmd/goal {"x":..,"y":..}` | Python 开发负责人 |
+| 3 | 小车内部 | 世界坐标 → 栅格 → A* → 视线剪枝 → 航点序列 | Python 开发负责人 |
+| 4 | 小车 → 仪表板 | `dtw/agv/agv01/state {...}` 5 Hz 上报位姿 | Python 开发负责人 |
+| 5 | 仪表板 | 画地图、轨迹、小车箭头、电量、日志 | Python 开发负责人 |
+
+**核心模块**
+
+| 模块 | 作用 | 关键技术 |
+|---|---|---|
+| `make_sample_dxf.py` | 生成 24 m × 14 m 示例车间图纸 `workshop.dxf` | ezdxf；图层规范 WALL / EQUIPMENT / PILLAR / CHARGER / ANNO |
+| `cad/pyautocad_draw_workshop.py` | 在真实 AutoCAD 中一键画出同一张车间图（可选） | pyautocad（COM 自动化） |
+| `grid_map.py` | DXF → 栅格地图 `build/grid.npz` + 预览图 | 0.2 m/格、障碍膨胀、封外部区域 |
+| `astar.py` | 栅格 A* 寻路 + 视线剪枝 | 八方向、禁止贴角、octile 启发 |
+| `mqtt_client.py` | MQTT 封装与自检 `--selftest` | paho-mqtt 2.x |
+| `agv_sim.py` | 仿真小车：订阅指令、规划、行驶、5 Hz 上报 | 多进程、状态回传 |
+| `app.py` | tkinter 仪表板（数字空间） | 实时地图、点击下发、轨迹、日志 |
+| `run_demo.py` | 一键启动 2 台小车 + 仪表板 | 进程管理 |
+| `tests/test_offline.py` | 离线自测（16 项断言） | 不联网、不装 MQTT 也能跑 |
+
+---
+
+## 3. 快速开始
+
+### 3.1 环境要求（只装一次）
+
+| 软件 | 作用 | 下载地址 |
+|---|---|---|
+| **Python 3.10+**（本机 3.12） | 跑所有代码 | python.org |
+| **VS Code** + 简体中文语言包 + Python 插件 | 写代码、断点调试 | code.visualstudio.com |
+| **Mosquitto 2.x** | MQTT 消息服务器（消息总线） | mosquitto.org/download |
+| **MQTTX**（可选，建议装） | 可视化查看 MQTT 消息 | mqttx.app |
+| **Git**（可选，建议装） | 克隆仓库、提交代码 | git-scm.com |
+
+> 详细安装步骤、安装到 D 盘的方法、每一步截图说明见 [`docs/07_软件安装图解.md`](docs/07_软件安装图解.md)。
+> Mosquitto 安装时勾选 "Install as a service"；项目自带的 `mosquitto_local.conf` 已配置 `allow_anonymous true`，也可以不装服务直接前台运行。
+
+### 3.2 获取代码并安装依赖
+
+```powershell
+# 方式 A：已安装 Git —— 克隆仓库
+git clone https://github.com/lijunlin2026/digital-twin-workshop.git
+cd digital-twin-workshop
+
+# 方式 B：没有 Git —— 在 GitHub 页面点 "Code → Download ZIP"，解压后进入文件夹
+
+# 创建虚拟环境（库只装在这个文件夹里，不污染系统 Python）
+python -m venv .venv
+.\.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+### 3.3 生成地图 → 跑离线自测（不联网、不装 MQTT 也能跑）
+
+```powershell
+python make_sample_dxf.py      # 生成示例车间图纸 workshop.dxf（24m×14m）
+python grid_map.py             # 图纸 -> build/grid.npz + 预览图
+python tests\test_offline.py   # 16 项断言全绿，说明算法链没问题
+```
+
+打开 `build/map_preview.png` 看一眼：白色是能走的地方，黑色是墙和设备（已按小车半径 0.35 m 膨胀）。
+
+### 3.4 启动 MQTT + 全链路联调
+
+```powershell
+# 1）启动 Mosquitto（三选一）
+#    a. 已注册为开机自启服务：一般已在运行，可跳过
+#    b. 管理员 PowerShell：net start mosquitto
+#    c. 不装服务，直接前台运行：
+#       D:\Mosquitto\mosquitto.exe -c .\mosquitto_local.conf -v
+#    d. 或者直接双击项目里的「启动MQTT.cmd」（GBK 编码，会自动检测 1883 端口）
+
+# 2）自检 broker 是否可达（普通 PowerShell，已激活 .venv）
+python mqtt_client.py --selftest
+
+# 3）一键演示：2 台仿真小车 + 仪表板
+python run_demo.py
+```
+
+也可以直接双击 `启动MQTT.cmd` → `启动演示.cmd`（脚本内部自动使用 `.venv` 的 Python）。
+
+在仪表板里**用鼠标点地图**，小车就会自己绕开设备走过去，轨迹实时画出来。
+想看原始消息：打开 MQTTX，新建连接 `127.0.0.1:1883`，订阅 `dtw/agv/+/state`。
+
+### 3.5 用 VS Code 调试（可选）
+
+用 VS Code 打开项目文件夹后，按 `F5` 会出现 6 个调试配置（见 `.vscode/launch.json`）：
+① 单次路径规划 ② 换起点终点 ③ 打开仪表板 ④ 启动一台仿真小车 ⑤ 离线测试 ⑥ 一键演示。
+
+---
+
+## 4. 目录结构
+
+```
+digital-twin-workshop/
+├─ README.md                     本文件：项目介绍 + 角色分工 + 项目计划
+├─ requirements.txt              Python 依赖（ezdxf / numpy / paho-mqtt / pillow）
+├─ requirements-cad.txt          CAD 角色可选依赖（pyautocad）
+├─ .gitignore                    排除 .venv / build / __pycache__ 等
+├─ config.py                     全局参数（MQTT IP、分辨率、车速…唯一修改入口）
+├─ make_sample_dxf.py            生成示例车间 DXF（图层规范见文件头）
+├─ grid_map.py                   DXF → 栅格地图，对外提供 load_map / world_to_cell
+├─ astar.py                      A* + 视线剪枝，对外提供 plan_world
+├─ mqtt_client.py                MQTT 封装 + 自检
+├─ agv_sim.py                    仿真小车（订阅指令、规划、行驶、上报）
+├─ app.py                        tkinter 仪表板
+├─ run_demo.py                   一键启动全部进程
+├─ workshop.dxf                  24 m × 14 m 示例车间图纸
+├─ mosquitto_local.conf          不装服务时用的 broker 配置（含 allow_anonymous）
+├─ 启动MQTT.cmd / 启动演示.cmd   Windows 双击启动脚本（GBK + CRLF）
+├─ .vscode/
+│  ├─ settings.json              自动识别 .venv 解释器、UTF-8 编码
+│  └─ launch.json                6 个 F5 调试配置
+├─ cad/
+│  └─ pyautocad_draw_workshop.py 用 pyautocad 在 AutoCAD 中自动建模
+├─ tests/
+│  └─ test_offline.py            16 项离线测试（不联网也能跑）
+├─ build/                        运行后生成（不入库）：grid.npz / map_meta.json / map_preview.png
+└─ docs/
+   ├─ WBS.png                    WBS 工作分解结构图（项目计划提交用）
+   ├─ make_wbs_png.py            重新生成 WBS.png 的脚本
+   ├─ 程序正常运行截图.png        项目运行截图
+   ├─ 01_接口文档.md              主题 / 字段 / 函数契约（全组唯一标准）
+   ├─ 02_分工与进度计划.md         4 个角色分工、10 天排期、风险预案
+   ├─ 03_测试报告模板.md          16 条用例 + 实测数据 + 缺陷记录
+   ├─ 04_答辩PPT提纲.md           12 页提纲 + 常见提问回答要点
+   ├─ 05_用户手册.md              启动顺序、界面说明、操作与故障处理
+   ├─ 06_环境安装与部署.md         装什么、装到 D 盘哪里、怎么验证
+   ├─ 07_软件安装图解.md           零基础图文安装教程
+   └─ 08_WBS与项目计划.md         WBS（15 个任务）+ 4 个里程碑 + 工时估算 + 角色分工表
+```
+
+---
+
+## 5. 角色分工表（4 个角色 · 各 4 h）
+
+| 角色 | 成员 | 工时 | 核心职责 | 主要交付物 |
+|---|---|---|---|---|
+| **组长 / 架构师** | 李俊霖 | 4 h | 仓库管理、模块接口设计、集成测试；进度跟踪与答辩组织 | GitHub 仓库与 Project 看板、`docs/01_接口文档.md`、`config.py`、`run_demo.py`、`tests/test_offline.py` |
+| **CAD 建模负责人** | （待填） | 4 h | AutoCAD 建模、pyautocad 脚本调试；DXF 导出校验与栅格地图验证 | `workshop.dxf`、`cad/pyautocad_draw_workshop.py`、`build/map_preview.png` 验证记录 |
+| **Python 开发负责人** | （待填） | 4 h | 使用 opencode 生成并调试 Python 脚本（栅格地图、A*、MQTT、仿真小车、仪表板、一键演示） | `grid_map.py`、`astar.py`、`mqtt_client.py`、`agv_sim.py`、`app.py`、`run_demo.py`、调试与性能数据 |
+| **文档 / 展示负责人** | （待填） | 4 h | README 编写、测试日志与测试报告整理、答辩 PPT 制作、演示视频录制 | `README.md`、`docs/03`–`07`、答辩 PPT、演示视频 |
+
+> 4 个角色各 4 h，合计 16 h；另加 **2–4 h 联调机动**（全组共同参与），总计 **18–20 h**，与题目工时预算一致。
+> 详细任务分解、工时估算和交付物验收标准见 [`docs/08_WBS与项目计划.md`](docs/08_WBS与项目计划.md)。
+
+---
+
+## 6. 项目计划：WBS 与里程碑
+
+![WBS 工作分解结构图](docs/WBS.png)
+
+| 里程碑 | 名称 | 时间 | 验收标准（完成标志） |
+|---|---|---|---|
+| **M1** | 立项与方案冻结 | D1–D3 | 仓库、Project 看板、角色分工表就绪；接口文档 v1.0 冻结；AutoCAD 车间平面图完成 |
+| **M2** | 各模块独立跑通 | D4–D7 | CAD 出图、栅格地图正确、A* 出路径、MQTT 能收发、仪表板能显示；16 项离线测试全绿 |
+| **M3** | 全链路联调通过 | D8–D9 | `run_demo.py` 一键启动成功；点地图 → 小车绕障到达 → 5 Hz 状态回传 → 轨迹正确；测试报告数据完整 |
+| **M4** | 验收与答辩交付 | D10 | 交叉验收通过；PPT 与演示视频备份；提交仓库链接 + WBS 截图 + 角色分工表 |
+
+- **WBS 任务表（15 个任务，含工时估算与依赖）**：[`docs/08_WBS与项目计划.md`](docs/08_WBS与项目计划.md)
+- **WBS 图（PNG）**：[`docs/WBS.png`](docs/WBS.png)　｜　重新生成：`python docs\make_wbs_png.py`
+- **GitHub Project 看板**：<https://github.com/OWNER/digital-twin-workshop/projects>（待办 / 进行中 / 待评审 / 已完成；每个 WBS 任务一张 Issue 卡片）
+
+---
+
+## 7. 文档导航
+
+| 文档 | 内容 | 主要读者 |
+|---|---|---|
+| [`docs/01_接口文档.md`](docs/01_接口文档.md) | MQTT 主题、JSON 字段、函数签名、坐标约定 | 全组（冻结后不再改） |
+| [`docs/02_分工与进度计划.md`](docs/02_分工与进度计划.md) | 4 个角色分工、10 天进度表、交接点、风险预案 | 全组 |
+| [`docs/03_测试报告模板.md`](docs/03_测试报告模板.md) | 16 条测试用例、实测数据、缺陷记录 | 文档 / 展示负责人 |
+| [`docs/04_答辩PPT提纲.md`](docs/04_答辩PPT提纲.md) | 答辩 PPT 12 页提纲 + 10 个常见提问回答要点 | 全组 |
+| [`docs/05_用户手册.md`](docs/05_用户手册.md) | 启动顺序、界面说明、操作与故障处理 | 使用者 / 答辩演示 |
+| [`docs/06_环境安装与部署.md`](docs/06_环境安装与部署.md) | 装什么、装到 D 盘哪里、怎么验证 | 全组 / 新组员 |
+| [`docs/07_软件安装图解.md`](docs/07_软件安装图解.md) | 零基础图文安装教程（VS Code、Mosquitto、MQTTX） | 零基础组员 |
+| [`docs/08_WBS与项目计划.md`](docs/08_WBS与项目计划.md) | **WBS 任务表、4 个里程碑、工时估算、角色分工表** | 提交项目计划 / 老师 |
+
+---
+
+## 8. 换成"真实车间图纸"怎么做
+
+1. 在 AutoCAD 里画好车间平面图（或运行 `cad/pyautocad_draw_workshop.py` 生成示例图后再改）。
+2. **图层必须按这个规则命名**（大小写不敏感，包含关键字即可）：
+
+   | 图层名 | 含义 | 建模方式 |
+   |---|---|---|
+   | `WALL` | 墙 | 按**中心线**画 + 24 cm 厚度描边（所以墙画单线就行） |
+   | `EQUIPMENT` / `MACHINE` / `SHELF` / `RACK` | 设备、货架 | 闭合多段线，**内部实心**障碍 |
+   | `PILLAR` | 立柱 | 圆 / 闭合线，实心 |
+   | `CHARGER` | 充电桩 | 只记坐标，**不是**障碍 |
+   | `ANNO` | 文字标注 | 忽略 |
+
+3. 另存为 **DXF 2013 或 2018**，单位设成**毫米**。
+4. `python grid_map.py --dxf 我的车间.dxf`，然后看 `build/map_preview.png` 对不对。
+5. 分辨率按图纸大小调：车间很大就 `--res 0.25`，要精细就 `--res 0.1`。
+6. 如果厂房有**敞开的大门**，加 `--no-seal`（否则外部区域会漏进来）。
+
+**用 pyautocad 自动建模（可选，需要本机有 AutoCAD）**：
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-cad.txt
+.\.venv\Scripts\python.exe cad\pyautocad_draw_workshop.py   # 在 AutoCAD 中自动画图并另存为 cad\workshop_pyautocad.dwg
+```
+
+> 没有 AutoCAD 也能完成作业：直接用仓库自带的 `workshop.dxf` 即可。
+
+---
+
+## 9. 常见问题（联调必踩）
+
+| 现象 | 原因 / 解决 |
+|---|---|
+| `ModuleNotFoundError: ezdxf` | 没激活虚拟环境：`.\.venv\Scripts\activate` |
+| PowerShell 提示"无法加载 activate.ps1" | 执行一次：`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`，再激活 |
+| `连不上 127.0.0.1:1883` | Mosquitto 没启动：`net start mosquitto`；或防火墙拦了 |
+| 仪表板右上角一直是"未连接" | 同上；也可以点"重连" |
+| 小车收到目标但不动 | 目标落在设备里（会吸附）、电量 0、或处于"急停"状态（先点复位） |
+| `1883` 端口被占用 | `netstat -ano \| findstr 1883` 找到 PID，杀掉或改 `config.MQTT_PORT` |
+| 控制台中文乱码 | 终端代码页被改成 UTF-8 了：先执行 `chcp 936` 切回来（本项目 .cmd 都按 936 存） |
+| 双击 `.cmd`，黑窗口一闪就没了 | 行尾或编码不对：本项目 `.cmd` 已按 **GBK + CRLF** 存好；自己新建时用记事本另存"ANSI"，且别写 `chcp 65001` |
+| 读 DXF 报错 | 图纸版本太老 / 损坏：`ezdxf repair 图纸.dxf` 另存后再读 |
+| `Tcl/Tk` 报错（tkinter 缺失） | 重装 Python，安装时勾选 "tcl/tk and IDLE" |
+| 车速改了没效果 | 改的是 `config.py` 里的 `AGV_SPEED_MPS` 吗？别改错成桌面副本或其他文件 |
+| `pyautocad` 报"没有注册类 / 无法连接 AutoCAD" | AutoCAD 被移动过安装目录（如从 C 盘移到 D 盘）导致 COM 注册路径失效：用 AutoCAD 安装程序"修复"，或在注册表把 `AutoCAD.Application` 的 `LocalServer32` 改成实际的 `acad.exe` 路径（如 `D:\CAD2020\AutoCAD 2020\acad.exe /Automation`）；不修也不影响作业，直接用自带的 `workshop.dxf` |
+| 答辩现场没有 Mosquitto | 改 `config.MQTT_HOST = "broker.emqx.io"` 用公共 broker（内网演示不推荐） |
+
+---
+
+## 10. 验收口径（老师会看什么）
+
+- **能演示**：点地图 → 小车绕开设备 → 到达 → 日志有记录（闭环）
+- **能解释**：栅格化怎么做的、A* 的 f = g + h、为什么禁止贴角、MQTT 的 topic 设计
+- **有数据**：分辨率、规划耗时、路径长度、上报频率、端到端延迟（见 `docs/03_测试报告模板.md`）
+- **有分工**：4 个角色各自的文件、交付物与工时（见 `docs/08_WBS与项目计划.md`）
+- **有过程**：GitHub 仓库、Project 看板任务卡片、提交记录、测试日志、演示视频
+
+---
+
+## 11. 许可与致谢
+
+本项目为南昌职业大学数智学院《智能制造工程技术》期末综合项目小组作业，仅供课程学习与交流使用。
+开发过程中使用了 **opencode** 辅助生成与调试 Python 脚本，指导教师与同学的意见已在文档中致谢。

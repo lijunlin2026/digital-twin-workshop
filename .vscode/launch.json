@@ -1,0 +1,63 @@
+{
+  // 按 F5 时出现的选择列表，就是下面这几个配置
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "① 单次路径规划（调试 A* 用这个）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/astar.py",
+      "args": ["--start", "2", "8", "--goal", "21", "7.5"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "② 换一组起终点（自己改 args 里的坐标）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/astar.py",
+      "args": ["--start", "2", "8", "--goal", "12", "3", "--no-simplify"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "③ 打开仪表板（app.py）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/app.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "④ 启动一台仿真小车（agv01）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/agv_sim.py",
+      "args": ["--id", "agv01", "--x", "2", "--y", "8"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "⑤ 运行离线测试（16 项）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/tests/test_offline.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "⑥ 一键演示（2 台车 + 仪表板）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_demo.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}
