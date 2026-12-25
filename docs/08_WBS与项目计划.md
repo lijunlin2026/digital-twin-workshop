@@ -15,9 +15,9 @@
 | 角色 | 成员 | 工时 | 核心职责 | 主要交付物 |
 |---|---|---|---|---|
 | **组长 / 架构师** | 李俊霖 | 4 h | 仓库管理、模块接口设计、集成测试；进度跟踪与答辩组织 | GitHub 仓库与 Project 看板、`docs/01_接口文档.md`、`config.py`、`run_demo.py`、`tests/test_offline.py`、集成测试记录 |
-| **CAD 建模负责人** | （待填） | 4 h | AutoCAD 建模、pyautocad 脚本调试；图层规范与 DXF 导出；栅格地图验证 | `workshop.dxf`、`cad/pyautocad_draw_workshop.py`、CAD 图层规范说明、`build/map_preview.png` 验证记录 |
-| **Python 开发负责人** | （待填） | 4 h | 使用 opencode 生成并调试 Python 脚本（栅格地图、A*、MQTT 通信、仿真小车、仪表板、一键演示） | `grid_map.py`、`astar.py`、`mqtt_client.py`、`agv_sim.py`、`app.py`、`run_demo.py`、调试记录与性能数据 |
-| **文档 / 展示负责人** | （待填） | 4 h | README 编写、测试日志与测试报告整理、答辩 PPT 制作、演示视频录制 | `README.md`、`docs/03_测试报告模板.md`、`docs/05_用户手册.md`、`docs/06_环境安装与部署.md`、答辩 PPT、演示视频 |
+| **CAD 建模负责人** | 张礼鸿 | 4 h | AutoCAD 建模、pyautocad 脚本调试；图层规范与 DXF 导出；栅格地图验证 | `workshop.dxf`、`cad/pyautocad_draw_workshop.py`、CAD 图层规范说明、`build/map_preview.png` 验证记录 |
+| **Python 开发负责人** | 吕正辉 杨景鸿 | 4 h | 使用 opencode 生成并调试 Python 脚本（栅格地图、A*、MQTT 通信、仿真小车、仪表板、一键演示） | `grid_map.py`、`astar.py`、`mqtt_client.py`、`agv_sim.py`、`app.py`、`run_demo.py`、调试记录与性能数据 |
+| **文档 / 展示负责人** | 陈浩东 | 4 h | README 编写、测试日志与测试报告整理、答辩 PPT 制作、演示视频录制 | `README.md`、`docs/03_测试报告模板.md`、`docs/05_用户手册.md`、`docs/06_环境安装与部署.md`、答辩 PPT、演示视频 |
 
 > 说明：4 个角色各 4 h，合计 **16 h**；另安排 **2–4 h 联调机动**（全组共同参与，用于联调返工、交叉验收和答辩彩排），总计 **18–20 h**，与题目给定工时预算一致。
 > 角色是"分工"，不是"分家"：每个角色在自己模块完成后，都要帮下一环节联调；组长负责保证五个模块能拼起来。
