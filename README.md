@@ -155,9 +155,18 @@ digital-twin-workshop/
 │  ├─ settings.json              自动识别 .venv 解释器、UTF-8 编码
 │  └─ launch.json                6 个 F5 调试配置
 ├─ cad/
-│  └─ pyautocad_draw_workshop.py 用 pyautocad 在 AutoCAD 中自动建模
+│  ├─ pyautocad_draw_workshop.py 用 pyautocad 在 AutoCAD 中自动建模
+│  └─ gearbox/                   齿轮箱装配图 ZP-15（DXF + PDF + BOM + 零件库）
+│     ├─ gearbox_asm.py          参数化生成装配图（m=3, z=20/60, a=120）
+│     ├─ dxf_preview.py          DXF → PNG 预览 / PDF 工程图
+│     ├─ parts/                  零件库：齿轮/轴段/轴承座/箱体 + 法兰/轴/支架
+│     ├─ tests/                  7 项离线测试
+│     ├─ gearbox_asm.dxf/.pdf    装配图与 A2 工程图 PDF
+│     ├─ gearbox_bom.csv/.md     明细栏 BOM（GB/T 10609.2 格式）
+│     └─ README_零件库.md         零件库与装配图使用说明
 ├─ tests/
-│  └─ test_offline.py            16 项离线测试（不联网也能跑）
+│  ├─ test_offline.py            16 项离线测试（不联网也能跑）
+│  └─ （cad/gearbox/tests 另有 7 项零件库测试）
 ├─ build/                        运行后生成（不入库）：grid.npz / map_meta.json / map_preview.png
 └─ docs/
    ├─ WBS.png                    WBS 工作分解结构图（项目计划提交用）
@@ -221,7 +230,45 @@ digital-twin-workshop/
 
 ---
 
-## 8. 换成"真实车间图纸"怎么做
+## 8. 齿轮箱装配图（ZP-15 · CAD 扩展交付）
+
+除车间图纸外，仓库还用 `ezdxf` 参数化生成了齿轮箱装配图（主视图全剖，1:2，A2 图框）。
+
+![齿轮箱装配图预览](cad/gearbox/gearbox_asm_preview.png)
+
+- **装配图 DXF**：[`cad/gearbox/gearbox_asm.dxf`](cad/gearbox/gearbox_asm.dxf)
+- **工程图 PDF（A2，1:2）**：[`cad/gearbox/gearbox_asm.pdf`](cad/gearbox/gearbox_asm.pdf)
+- **BOM 明细栏**：[`gearbox_bom.csv`](cad/gearbox/gearbox_bom.csv) ｜ [`gearbox_bom.md`](cad/gearbox/gearbox_bom.md)
+- **生成脚本**：[`cad/gearbox/gearbox_asm.py`](cad/gearbox/gearbox_asm.py)
+- **零件库**：[`cad/gearbox/parts/`](cad/gearbox/parts/)（齿轮 `gear`、轴段 `shaft_section`、轴承座 `bearing_seat`、箱体 `housing`；原有法兰/轴/支架仍可批量出 DWG）
+- **使用说明**：[`cad/gearbox/README_零件库.md`](cad/gearbox/README_零件库.md)
+
+**设计参数**：模数 m=3，齿数 z1=20 / z2=60，中心距 a=m×(z1+z2)/2=120 mm，齿宽 b=30 mm，传动比 i=3；输入轴心 (0,0)，输出轴心 (0,120)，齿轮与轴同轴。
+
+**明细栏（GB/T 10609.2，共 7 项）**：
+
+| 序号 | 代号 | 名称 | 数量 | 材料 | 备注 |
+|---|---|---|---|---|---|
+| 1 | XT-15 | 箱体 | 1 | HT200 | 分箱式 |
+| 2 | GG-15 | 箱盖 | 1 | HT200 | |
+| 3 | CL-15A | 大齿轮 m3 z60 | 1 | 45钢 | |
+| 4 | CL-15B | 小齿轮 m3 z20 | 1 | 45钢 | |
+| 5 | ZC-15A | 输入轴 Φ20 | 1 | 45钢 | |
+| 6 | ZC-15B | 输出轴 Φ30 | 1 | 45钢 | |
+| 7 | GB/T 276 | 滚动轴承 | 4 | GCr15 | 6204/6206 |
+
+**重新生成**（不需要打开 AutoCAD，只需 `ezdxf` 和 `Pillow`）：
+
+```powershell
+.\.venv\Scripts\python.exe cad\gearbox\gearbox_asm.py               # DXF + BOM + PDF + PNG
+.\.venv\Scripts\python.exe cad\gearbox\tests\test_parts_offline.py  # 7 项离线测试
+```
+
+> 齿轮箱专项离线测试 7 项全部通过；连同主程序 16 项，仓库离线测试共 23 项。
+
+---
+
+## 9. 换成"真实车间图纸"怎么做
 
 1. 在 AutoCAD 里画好车间平面图（或运行 `cad/pyautocad_draw_workshop.py` 生成示例图后再改）。
 2. **图层必须按这个规则命名**（大小写不敏感，包含关键字即可）：
@@ -250,7 +297,7 @@ digital-twin-workshop/
 
 ---
 
-## 9. 常见问题（联调必踩）
+## 10. 常见问题（联调必踩）
 
 | 现象 | 原因 / 解决 |
 |---|---|
@@ -270,7 +317,7 @@ digital-twin-workshop/
 
 ---
 
-## 10. 验收口径（老师会看什么）
+## 11. 验收口径（老师会看什么）
 
 - **能演示**：点地图 → 小车绕开设备 → 到达 → 日志有记录（闭环）
 - **能解释**：栅格化怎么做的、A* 的 f = g + h、为什么禁止贴角、MQTT 的 topic 设计
@@ -280,7 +327,7 @@ digital-twin-workshop/
 
 ---
 
-## 11. 许可与致谢
+## 12. 许可与致谢
 
 本项目为南昌职业大学数智学院《智能制造工程技术》期末综合项目小组作业，仅供课程学习与交流使用。
 开发过程中使用了 **opencode** 辅助生成与调试 Python 脚本，指导教师与同学的意见已在文档中致谢。
