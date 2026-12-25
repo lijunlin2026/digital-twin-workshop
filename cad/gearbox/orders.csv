@@ -1,0 +1,8 @@
+name,id,d,t,hole_d,holes,length,steps,w,h
+flange,flange_120,120,16,11,4,,,,
+flange,flange_150,150,18,13,6,,,,
+flange,flange_200,200,20,18,8,,,,
+shaft,shaft_40x120,40,,,,120,4,,
+shaft,shaft_50x160,50,,,,160,5,,
+bracket,bracket_80x80,,8,6,,,,80,80
+bracket,bracket_100x80,,10,8,,,,100,80
