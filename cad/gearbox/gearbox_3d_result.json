@@ -1,0 +1,148 @@
+{
+  "order_id": "MES-ZP15-20261225-001",
+  "status": "DONE",
+  "product": "ZP-15 齿轮箱",
+  "customer": "南昌职业大学 数智学院",
+  "generated_at": "2026-12-25 20:23:16",
+  "elapsed_seconds": 5.4,
+  "cad": {
+    "application": "AutoCAD 2020（COM 参数化建模）",
+    "view": "等轴测 + 概念样式"
+  },
+  "order_parameters": {
+    "module": 3.0,
+    "z1": 20,
+    "z2": 60,
+    "face_width": 30.0,
+    "pressure_angle": 20.0,
+    "shaft_d1": 20.0,
+    "shaft_d2": 30.0
+  },
+  "computed": {
+    "module": 3.0,
+    "z1": 20,
+    "z2": 60,
+    "ratio": 3.0,
+    "center_distance_a": 120.0,
+    "face_width_b": 30.0,
+    "pitch_d1": 60.0,
+    "pitch_d2": 180.0,
+    "tip_d1": 66.0,
+    "tip_d2": 186.0,
+    "root_d1": 52.5,
+    "root_d2": 172.5,
+    "pinion_axis": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gear_axis": [
+      0.0,
+      0.0,
+      120.0
+    ],
+    "bearing_pinion": "6204",
+    "bearing_gear": "6206",
+    "housing_outer": {
+      "x_half": 61.0,
+      "y_half": 121.0,
+      "z_min": -59.0,
+      "z_max": 239.0
+    },
+    "split_z": 60.0,
+    "cover_lift": 250.0
+  },
+  "entity_counts": {
+    "model_space_total": 103,
+    "by_type": {
+      "AcDb3dSolid": 98,
+      "AcDbLine": 2,
+      "AcDbText": 3
+    },
+    "boxes": 88,
+    "cylinders": 22,
+    "teeth": 80,
+    "booleans": 12,
+    "lines": 2,
+    "texts": 3,
+    "parts": {
+      "箱体": 1,
+      "箱盖": 1,
+      "小齿轮": 1,
+      "大齿轮": 1,
+      "输入轴": 1,
+      "输出轴": 1,
+      "轴承": 4,
+      "螺栓": 4
+    },
+    "key_volumes_mm3": {
+      "箱体": 1597792.3,
+      "箱盖": 2192632.3
+    }
+  },
+  "files": {
+    "dwg": "D:\\digital-twin-workshop（CAD小组作业）\\cad\\gearbox\\gearbox_3d.dwg",
+    "preview": "D:\\digital-twin-workshop（CAD小组作业）\\cad\\gearbox\\gearbox_3d_preview.png",
+    "bom": "D:\\digital-twin-workshop（CAD小组作业）\\cad\\gearbox\\gearbox_3d_bom.csv",
+    "result": "D:\\digital-twin-workshop（CAD小组作业）\\cad\\gearbox\\gearbox_3d_result.json",
+    "report": "D:\\digital-twin-workshop（CAD小组作业）\\cad\\gearbox\\gearbox_3d_report.md"
+  },
+  "bom_rows": [
+    {
+      "no": 1,
+      "code": "XT-15",
+      "name": "箱体",
+      "qty": 1,
+      "material": "HT200",
+      "remark": "分箱式"
+    },
+    {
+      "no": 2,
+      "code": "GG-15",
+      "name": "箱盖",
+      "qty": 1,
+      "material": "HT200",
+      "remark": ""
+    },
+    {
+      "no": 3,
+      "code": "CL-15A",
+      "name": "大齿轮 m3 z60",
+      "qty": 1,
+      "material": "45钢",
+      "remark": ""
+    },
+    {
+      "no": 4,
+      "code": "CL-15B",
+      "name": "小齿轮 m3 z20",
+      "qty": 1,
+      "material": "45钢",
+      "remark": ""
+    },
+    {
+      "no": 5,
+      "code": "ZC-15A",
+      "name": "输入轴 Φ20",
+      "qty": 1,
+      "material": "45钢",
+      "remark": ""
+    },
+    {
+      "no": 6,
+      "code": "ZC-15B",
+      "name": "输出轴 Φ30",
+      "qty": 1,
+      "material": "45钢",
+      "remark": ""
+    },
+    {
+      "no": 7,
+      "code": "GB/T 276",
+      "name": "滚动轴承",
+      "qty": 4,
+      "material": "GCr15",
+      "remark": "6204/6206"
+    }
+  ]
+}

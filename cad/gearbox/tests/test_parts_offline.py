@@ -298,6 +298,55 @@ def test_gearbox_dxf_and_bom():
         assert "输入轴心 (0, 0)，输出轴心 (0, 120)" in md
 
 
+def test_gearbox_3d_order_and_geometry():
+    """C2 3D 订单：JSON 读取、齿轮/箱体几何计算与参数校验（不启动 AutoCAD）。"""
+    import copy
+    import gearbox_3d
+
+    data = gearbox_3d.load_order(BASE_DIR / "gearbox_order.json")
+    assert data["order_id"] == "MES-ZP15-20261225-001"
+    assert data["product"] == "ZP-15 齿轮箱"
+    assert len(data["bom"]) == 7 and data["bom"][6]["qty"] == 4
+
+    g = gearbox_3d.compute_geometry(data)
+    assert (g["m"], g["z1"], g["z2"], g["b"]) == (3.0, 20, 60, 30.0)
+    assert (g["pitch_r1"], g["pitch_r2"]) == (30.0, 90.0)
+    assert (2 * g["tip_r1"], 2 * g["root_r1"]) == (66.0, 52.5)
+    assert (2 * g["tip_r2"], 2 * g["root_r2"]) == (186.0, 172.5)
+    assert g["a"] == 120.0 and g["ratio"] == 3.0
+    assert g["brg1"]["model"] == "6204" and g["brg2"]["model"] == "6206"
+    assert (g["brg1"]["D"], g["brg1"]["B"]) == (47.0, 14.0)
+    assert (g["brg2"]["d"], g["brg2"]["D"], g["brg2"]["B"]) == (30.0, 62.0, 16.0)
+    # 箱体：内腔按齿轮外廓 + 12 mm 间隙，壁厚 16、底板/顶板 14、分箱面在两轴心中间
+    assert (g["inner_y"], g["inner_z_bottom"], g["inner_z_top"]) == (105.0, -45.0, 225.0)
+    assert (g["outer_x"], g["outer_y"]) == (61.0, 121.0)
+    assert (g["outer_z_bottom"], g["outer_z_top"]) == (-59.0, 239.0)
+    assert (g["split_z"], g["bore1"], g["bore2"]) == (60.0, 24.5, 32.0)
+    assert g["exploded"] is True and g["lift"] == 250.0
+
+    def should_fail(mutate, hint):
+        bad = copy.deepcopy(data)
+        mutate(bad)
+        try:
+            gearbox_3d.compute_geometry(bad)
+        except ValueError:
+            return
+        raise AssertionError(f"应当报错：{hint}")
+
+    should_fail(lambda d: d["parameters"].update(module=-1), "负模数")
+    should_fail(lambda d: d["parameters"].update(z1=5), "齿数小于 8")
+    should_fail(lambda d: d["parameters"].update(shaft_d1=60), "轴径放不进齿根圆")
+    should_fail(lambda d: d["bearings"].update(pinion="6206"), "轴承 6206 内径与 Ø20 轴不匹配")
+    should_fail(lambda d: d["bearings"].update(gear="9999"), "未知轴承型号")
+
+    try:
+        gearbox_3d.load_order(BASE_DIR / "no_such_order.json")
+    except FileNotFoundError:
+        pass
+    else:
+        raise AssertionError("缺少订单文件应当报错")
+
+
 def main():
     install_fake_pyautocad()
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]

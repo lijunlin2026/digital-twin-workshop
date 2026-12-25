@@ -5,6 +5,7 @@
 > **仓库位置**：本文件位于仓库的 `cad/gearbox/` 目录。在仓库根目录重新生成装配图：
 > ```powershell
 > .\.venv\Scripts\python.exe cad\gearbox\gearbox_asm.py
+> .\.venv\Scripts\python.exe cad\gearbox\gearbox_3d.py cad\gearbox\gearbox_order.json
 > .\.venv\Scripts\python.exe cad\gearbox\tests\test_parts_offline.py
 > ```
 > 下文命令里的 `opencode文件夹` 指作者电脑上的本地同步目录，内容与本目录相同。
@@ -26,16 +27,23 @@ opencode文件夹/
 │  ├─ housing.py          # 分箱式箱体+箱盖：housing(inner_half, ..., openings)
 │  └─ batch.py            # 批量生成入口：读 orders.csv
 ├─ batch.py               # 兼容入口，转发到 parts.batch
-├─ gearbox_asm.py         # 齿轮箱装配图 ZP-15：生成 DXF/BOM/PDF/PNG
+├─ gearbox_asm.py         # 齿轮箱 2D 装配图 ZP-15：生成 DXF/BOM/PDF/PNG
+├─ gearbox_3d.py          # C2 3D 装配体：读 JSON 订单 → AutoCAD COM 建模
+├─ gearbox_order.json     # MES 订单（参数/轴承/箱体/显示方式/BOM）
 ├─ dxf_preview.py         # 把 DXF 用 Pillow 渲染成 PNG 和 PDF
 ├─ orders.csv             # 订单表（示例 7 条）
-├─ gearbox_asm.dxf        # 齿轮箱装配图（DXF）
-├─ gearbox_asm.pdf        # 齿轮箱装配图（A2 工程图 PDF）
-├─ gearbox_asm_preview.png # 预览图
-├─ gearbox_bom.csv/.md    # 装配明细栏（BOM）清单
+├─ gearbox_asm.dxf        # 齿轮箱 2D 装配图（DXF）
+├─ gearbox_asm.pdf        # 齿轮箱 2D 装配图（A2 工程图 PDF）
+├─ gearbox_asm_preview.png # 2D 预览图
+├─ gearbox_bom.csv/.md    # 2D 装配明细栏（BOM）清单
+├─ gearbox_3d.dwg         # 3D 装配体（AutoCAD 2020 生成的 3D 实体）
+├─ gearbox_3d_preview.png # 3D 预览截图（等轴测 + 概念样式）
+├─ gearbox_3d_bom.csv     # 3D 交付 BOM（7 项）
+├─ gearbox_3d_result.json # MES 订单回执（计算几何/实体统计/体积）
+├─ gearbox_3d_report.md   # 3D 生成报告
 ├─ output/                # 批量生成的 DWG 放这里（自动创建）
 ├─ tests/
-│  └─ test_parts_offline.py  # 离线测试（不需要打开 AutoCAD）
+│  └─ test_parts_offline.py  # 离线测试（8 项，不需要打开 AutoCAD）
 └─ README_零件库.md        # 本说明
 ```
 
@@ -102,6 +110,37 @@ D:\digital-twin-workshop（CAD小组作业）\.venv\Scripts\python.exe gearbox_a
 BOM 共 7 项：箱体、箱盖、大齿轮、小齿轮、输入轴、输出轴、滚动轴承 6204/6206。
 
 前提：电脑上要能启动 AutoCAD（pyautocad 通过 COM 控制它）。批量运行时会为每个订单新建一张图纸并另存为 `output\<id>.dwg`。
+
+## 3.2 生成齿轮箱 3D 装配体（C2：MES 订单 JSON → AutoCAD 3D）
+
+> 先手动打开 AutoCAD 2020，脚本通过 COM 连接正在运行的实例。
+
+```powershell
+# 在仓库根目录运行
+.\.venv\Scripts\python.exe cad\gearbox\gearbox_3d.py cad\gearbox\gearbox_order.json
+```
+
+流程：读 `gearbox_order.json` 并校验参数 → 由 m、z1、z2 算分度圆/齿顶圆/齿根圆、中心距 a 和传动比 i → 连接 AutoCAD 新建图纸 → 分图层建 3D 实体 → 切等轴测 + 概念样式 → 保存 DWG，同时输出预览截图、BOM、报告和 JSON 回执。
+
+| 文件 | 内容 |
+|---|---|
+| `gearbox_order.json` | MES 订单：齿轮参数、轴承、箱体、显示方式、7 项 BOM |
+| `gearbox_3d.dwg` | AutoCAD 3D 装配体（箱体、箱盖、齿轮、轴、轴承、螺栓） |
+| `gearbox_3d_preview.png` | AutoCAD 窗口截图（等轴测 + 概念样式，上箱盖抬升分解） |
+| `gearbox_3d_bom.csv` | 7 项明细（Excel 可直接打开） |
+| `gearbox_3d_result.json` | 订单回执：状态 DONE、计算几何、实体统计、关键体积 |
+| `gearbox_3d_report.md` | 生成报告（参数、模型统计、复现命令） |
+
+建模说明（零基础看这里）：
+
+- **坐标**：X 为轴向（轴沿 X），Z 为高度；输入轴心 (0,0,0)、输出轴心 (0,0,120)。
+- **齿轮**：齿根圆柱轮体 + 轮毂 + z 个长方体轮齿；大齿轮相位错开半个齿距，啮合不打架。
+- **箱体/箱盖**：外箱 − 内腔 − 座孔，再做结合面法兰；箱盖整体抬升 250 mm 露出齿轮。
+- **轴承**：按 6204（20×47×14）和 6206（30×62×16）画简化套圈，每根轴两端各 1 件，共 4 件。
+- **螺栓**：4 颗，装在箱盖法兰四角；中心线是红色 `CENTER` 图层，中文标题用黑体 `CN3D` 样式。
+- **COM 小知识**：本机 AutoCAD 的 `AddBox`/`AddCylinder` 第一个参数是**中心点**；`Boolean` 常量是 0=并、1=交、2=差。
+- **重跑**：脚本会先关闭旧的 `gearbox_3d.dwg`（以及遗留的临时 `DrawingN.dwg`）再新建图纸，不会覆盖或关闭其他图纸。
+- **耗时**：约 98 个 3D 实体，建模约 1 秒，全程约 5~10 秒。
 
 ## 4. `orders.csv` 格式
 
