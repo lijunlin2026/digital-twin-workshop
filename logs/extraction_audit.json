@@ -1,0 +1,934 @@
+{
+  "schema_version": "1.0",
+  "role": "A",
+  "stage": "extraction",
+  "generated_at": "2026-12-29T11:05:59Z",
+  "dxf": "cad/factory_layout.dxf",
+  "dxf_sha256": "c0d5fc9e92ff046d07be1fb8f5b037a7a1e00be7c858a4bfdf01378f9b90bfc3",
+  "factory_data": "factory_data.json",
+  "factory_data_sha256": "c19cd57241901262db2cb41930f894f1e0a18e1a2fec819b665b3905f2c25116",
+  "factory_data_bytes": 67131,
+  "xdata_appid": "FACTORY_A",
+  "counts": {
+    "machines": 7,
+    "sensors": 21,
+    "obstacles": 7,
+    "task_points": 13,
+    "loading_ports": 2,
+    "safety_zones": 7,
+    "aisles": 3,
+    "walls": 6
+  },
+  "xdata": {
+    "primary_entities": 66,
+    "xdata_entities": 66,
+    "geometry_checked": 66,
+    "geometry_consistent": 66,
+    "geometry_mismatches": [],
+    "issue_counts": {
+      "missing_xdata": 0,
+      "wrong_entity": 0,
+      "duplicates": 0,
+      "unknown_xdata": 0,
+      "bad_geometry": 0
+    },
+    "structure_issues": {
+      "missing_xdata": [],
+      "wrong_entity": [],
+      "duplicates": [],
+      "unknown_xdata": [],
+      "bad_geometry": []
+    }
+  },
+  "sensor_associations": {
+    "verified": 21,
+    "total": 21,
+    "all_verified": true,
+    "expected_boundary_distance_mm": 45.0,
+    "all_boundary_distance_ok": true,
+    "per_machine_sensor_counts": {
+      "ASM_01": 3,
+      "CNC_01": 3,
+      "CNC_02": 3,
+      "CNC_03": 3,
+      "CNC_04": 3,
+      "PACK_01": 3,
+      "WELD_01": 3
+    },
+    "mismatches": [],
+    "placement_issues": [],
+    "links": [
+      {
+        "sensor_id": "S01",
+        "xdata_machine_id": "CNC_01",
+        "nearest_machine_id": "CNC_01",
+        "nearest_machine_center_distance_mm": 100.0,
+        "boundary_distance_mm": 45.0,
+        "association_ok": true
+      },
+      {
+        "sensor_id": "S02",
+        "xdata_machine_id": "CNC_01",
+        "nearest_machine_id": "CNC_01",
+        "nearest_machine_center_distance_mm": 100.0,
+        "boundary_distance_mm": 45.0,
+        "association_ok": true
+      },
+      {
+        "sensor_id": "S03",
+        "xdata_machine_id": "CNC_01",
+        "nearest_machine_id": "CNC_01",
+        "nearest_machine_center_distance_mm": 100.0,
+        "boundary_distance_mm": 45.0,
+        "association_ok": true
+      },
+      {
+        "sensor_id": "S04",
+        "xdata_machine_id": "CNC_02",
+        "nearest_machine_id": "CNC_02",
+        "nearest_machine_center_distance_mm": 100.0,
+        "boundary_distance_mm": 45.0,
+        "association_ok": true
+      },
+      {
+        "sensor_id": "S05",
+        "xdata_machine_id": "CNC_02",
+        "nearest_machine_id": "CNC_02",
+        "nearest_machine_center_distance_mm": 100.0,
+        "boundary_distance_mm": 45.0,
+        "association_ok": true
+      },
+      {
+        "sensor_id": "S06",
+        "xdata_machine_id": "CNC_02",
+        "nearest_machine_id": "CNC_02",
+        "nearest_machine_center_distance_mm": 100.0,
+        "boundary_distance_mm": 45.0,
+        "association_ok": true
+      },
+      {
+        "sensor_id": "S07",
+        "xdata_machine_id": "CNC_03",
+        "nearest_machine_id": "CNC_03",
+        "nearest_machine_center_distance_mm": 100.0,
+        "boundary_distance_mm": 45.0,
+        "association_ok": true
+      },
+      {
+        "sensor_id": "S08",
+        "xdata_machine_id": "CNC_03",
+        "nearest_machine_id": "CNC_03",
+        "nearest_machine_center_distance_mm": 100.0,
+        "boundary_distance_mm": 45.0,
+        "association_ok": true
+      },
+      {
+        "sensor_id": "S09",
+        "xdata_machine_id": "CNC_03",
+        "nearest_machine_id": "CNC_03",
+        "nearest_machine_center_distance_mm": 100.0,
+        "boundary_distance_mm": 45.0,
+        "association_ok": true
+      },
+      {
+        "sensor_id": "S10",
+        "xdata_machine_id": "CNC_04",
+        "nearest_machine_id": "CNC_04",
+        "nearest_machine_center_distance_mm": 100.0,
+        "boundary_distance_mm": 45.0,
+        "association_ok": true
+      },
+      {
+        "sensor_id": "S11",
+        "xdata_machine_id": "CNC_04",
+        "nearest_machine_id": "CNC_04",
+        "nearest_machine_center_distance_mm": 100.0,
+        "boundary_distance_mm": 45.0,
+        "association_ok": true
+      },
+      {
+        "sensor_id": "S12",
+        "xdata_machine_id": "CNC_04",
+        "nearest_machine_id": "CNC_04",
+        "nearest_machine_center_distance_mm": 100.0,
+        "boundary_distance_mm": 45.0,
+        "association_ok": true
+      },
+      {
+        "sensor_id": "S13",
+        "xdata_machine_id": "WELD_01",
+        "nearest_machine_id": "WELD_01",
+        "nearest_machine_center_distance_mm": 100.0,
+        "boundary_distance_mm": 45.0,
+        "association_ok": true
+      },
+      {
+        "sensor_id": "S14",
+        "xdata_machine_id": "WELD_01",
+        "nearest_machine_id": "WELD_01",
+        "nearest_machine_center_distance_mm": 100.0,
+        "boundary_distance_mm": 45.0,
+        "association_ok": true
+      },
+      {
+        "sensor_id": "S15",
+        "xdata_machine_id": "WELD_01",
+        "nearest_machine_id": "WELD_01",
+        "nearest_machine_center_distance_mm": 100.0,
+        "boundary_distance_mm": 45.0,
+        "association_ok": true
+      },
+      {
+        "sensor_id": "S16",
+        "xdata_machine_id": "ASM_01",
+        "nearest_machine_id": "ASM_01",
+        "nearest_machine_center_distance_mm": 100.0,
+        "boundary_distance_mm": 45.0,
+        "association_ok": true
+      },
+      {
+        "sensor_id": "S17",
+        "xdata_machine_id": "ASM_01",
+        "nearest_machine_id": "ASM_01",
+        "nearest_machine_center_distance_mm": 100.0,
+        "boundary_distance_mm": 45.0,
+        "association_ok": true
+      },
+      {
+        "sensor_id": "S18",
+        "xdata_machine_id": "ASM_01",
+        "nearest_machine_id": "ASM_01",
+        "nearest_machine_center_distance_mm": 100.0,
+        "boundary_distance_mm": 45.0,
+        "association_ok": true
+      },
+      {
+        "sensor_id": "S19",
+        "xdata_machine_id": "PACK_01",
+        "nearest_machine_id": "PACK_01",
+        "nearest_machine_center_distance_mm": 100.0,
+        "boundary_distance_mm": 45.0,
+        "association_ok": true
+      },
+      {
+        "sensor_id": "S20",
+        "xdata_machine_id": "PACK_01",
+        "nearest_machine_id": "PACK_01",
+        "nearest_machine_center_distance_mm": 100.0,
+        "boundary_distance_mm": 45.0,
+        "association_ok": true
+      },
+      {
+        "sensor_id": "S21",
+        "xdata_machine_id": "PACK_01",
+        "nearest_machine_id": "PACK_01",
+        "nearest_machine_center_distance_mm": 100.0,
+        "boundary_distance_mm": 45.0,
+        "association_ok": true
+      }
+    ]
+  },
+  "task_associations": {
+    "total": 13,
+    "verified": 13,
+    "kind_counts": {
+      "machine_service": 7,
+      "loading_in": 1,
+      "loading_out": 1,
+      "charging": 1,
+      "parking": 1,
+      "buffer": 1,
+      "inspection": 1
+    },
+    "machine_service": 7,
+    "loading": 2,
+    "free": 4,
+    "service_targets_ok": true,
+    "placement_issues": [],
+    "target_issues": [],
+    "min_safety_zone_clearance_mm": 250.0,
+    "min_safety_zone_clearance": {
+      "id": "TP_01",
+      "nearest_safety_zone_id": "SZ_CNC_01"
+    },
+    "min_obstacle_clearance_mm": 500.308,
+    "min_obstacle_clearance": {
+      "id": "TP_07",
+      "nearest_obstacle_id": "OBST_02"
+    },
+    "details": [
+      {
+        "id": "TP_01",
+        "name": "CNC_01 service point",
+        "kind": "machine_service",
+        "target_id": "CNC_01",
+        "position_mm": [
+          1150.0,
+          3500.0
+        ],
+        "radius_mm": 90.0,
+        "aisle_ids": [
+          "AISLE_MAIN"
+        ],
+        "nearest_machine_id": "CNC_01",
+        "nearest_machine_distance_mm": 950.0,
+        "nearest_safety_zone_id": "SZ_CNC_01",
+        "min_safety_zone_clearance_mm": 250.0,
+        "safety_zone_clearance_ok": true,
+        "nearest_obstacle_id": "OBST_01",
+        "min_obstacle_clearance_mm": 650.562,
+        "obstacle_clearance_ok": true,
+        "target_association_ok": true,
+        "target_detail": "nearest machine CNC_01 == target CNC_01",
+        "ok": true
+      },
+      {
+        "id": "TP_02",
+        "name": "CNC_02 service point",
+        "kind": "machine_service",
+        "target_id": "CNC_02",
+        "position_mm": [
+          2650.0,
+          3500.0
+        ],
+        "radius_mm": 90.0,
+        "aisle_ids": [
+          "AISLE_MAIN"
+        ],
+        "nearest_machine_id": "CNC_02",
+        "nearest_machine_distance_mm": 950.0,
+        "nearest_safety_zone_id": "SZ_CNC_02",
+        "min_safety_zone_clearance_mm": 250.0,
+        "safety_zone_clearance_ok": true,
+        "nearest_obstacle_id": "OBST_01",
+        "min_obstacle_clearance_mm": 550.643,
+        "obstacle_clearance_ok": true,
+        "target_association_ok": true,
+        "target_detail": "nearest machine CNC_02 == target CNC_02",
+        "ok": true
+      },
+      {
+        "id": "TP_03",
+        "name": "CNC_03 service point",
+        "kind": "machine_service",
+        "target_id": "CNC_03",
+        "position_mm": [
+          4150.0,
+          3500.0
+        ],
+        "radius_mm": 90.0,
+        "aisle_ids": [
+          "AISLE_MAIN"
+        ],
+        "nearest_machine_id": "CNC_03",
+        "nearest_machine_distance_mm": 950.0,
+        "nearest_safety_zone_id": "SZ_CNC_03",
+        "min_safety_zone_clearance_mm": 250.0,
+        "safety_zone_clearance_ok": true,
+        "nearest_obstacle_id": "OBST_02",
+        "min_obstacle_clearance_mm": 1170.757,
+        "obstacle_clearance_ok": true,
+        "target_association_ok": true,
+        "target_detail": "nearest machine CNC_03 == target CNC_03",
+        "ok": true
+      },
+      {
+        "id": "TP_04",
+        "name": "CNC_04 service point",
+        "kind": "machine_service",
+        "target_id": "CNC_04",
+        "position_mm": [
+          5650.0,
+          3500.0
+        ],
+        "radius_mm": 90.0,
+        "aisle_ids": [
+          "AISLE_MAIN"
+        ],
+        "nearest_machine_id": "CNC_04",
+        "nearest_machine_distance_mm": 950.0,
+        "nearest_safety_zone_id": "SZ_CNC_04",
+        "min_safety_zone_clearance_mm": 250.0,
+        "safety_zone_clearance_ok": true,
+        "nearest_obstacle_id": "OBST_02",
+        "min_obstacle_clearance_mm": 1226.372,
+        "obstacle_clearance_ok": true,
+        "target_association_ok": true,
+        "target_detail": "nearest machine CNC_04 == target CNC_04",
+        "ok": true
+      },
+      {
+        "id": "TP_05",
+        "name": "WELD_01 service point",
+        "kind": "machine_service",
+        "target_id": "WELD_01",
+        "position_mm": [
+          1300.0,
+          2360.0
+        ],
+        "radius_mm": 90.0,
+        "aisle_ids": [
+          "AISLE_MAIN"
+        ],
+        "nearest_machine_id": "WELD_01",
+        "nearest_machine_distance_mm": 910.0,
+        "nearest_safety_zone_id": "SZ_WELD_01",
+        "min_safety_zone_clearance_mm": 310.0,
+        "safety_zone_clearance_ok": true,
+        "nearest_obstacle_id": "OBST_06",
+        "min_obstacle_clearance_mm": 822.192,
+        "obstacle_clearance_ok": true,
+        "target_association_ok": true,
+        "target_detail": "nearest machine WELD_01 == target WELD_01",
+        "ok": true
+      },
+      {
+        "id": "TP_06",
+        "name": "ASM_01 service point",
+        "kind": "machine_service",
+        "target_id": "ASM_01",
+        "position_mm": [
+          3400.0,
+          2360.0
+        ],
+        "radius_mm": 90.0,
+        "aisle_ids": [
+          "AISLE_MAIN"
+        ],
+        "nearest_machine_id": "ASM_01",
+        "nearest_machine_distance_mm": 910.0,
+        "nearest_safety_zone_id": "SZ_ASM_01",
+        "min_safety_zone_clearance_mm": 310.0,
+        "safety_zone_clearance_ok": true,
+        "nearest_obstacle_id": "OBST_02",
+        "min_obstacle_clearance_mm": 1300.138,
+        "obstacle_clearance_ok": true,
+        "target_association_ok": true,
+        "target_detail": "nearest machine ASM_01 == target ASM_01",
+        "ok": true
+      },
+      {
+        "id": "TP_07",
+        "name": "PACK_01 service point",
+        "kind": "machine_service",
+        "target_id": "PACK_01",
+        "position_mm": [
+          5500.0,
+          2360.0
+        ],
+        "radius_mm": 90.0,
+        "aisle_ids": [
+          "AISLE_MAIN"
+        ],
+        "nearest_machine_id": "PACK_01",
+        "nearest_machine_distance_mm": 910.0,
+        "nearest_safety_zone_id": "SZ_PACK_01",
+        "min_safety_zone_clearance_mm": 310.0,
+        "safety_zone_clearance_ok": true,
+        "nearest_obstacle_id": "OBST_02",
+        "min_obstacle_clearance_mm": 500.308,
+        "obstacle_clearance_ok": true,
+        "target_association_ok": true,
+        "target_detail": "nearest machine PACK_01 == target PACK_01",
+        "ok": true
+      },
+      {
+        "id": "TP_08",
+        "name": "Inbound loading point",
+        "kind": "loading_in",
+        "target_id": "LOAD_IN",
+        "position_mm": [
+          600.0,
+          3000.0
+        ],
+        "radius_mm": 90.0,
+        "aisle_ids": [
+          "AISLE_WEST"
+        ],
+        "nearest_machine_id": "CNC_01",
+        "nearest_machine_distance_mm": 1450.862,
+        "nearest_safety_zone_id": "SZ_CNC_01",
+        "min_safety_zone_clearance_mm": 750.0,
+        "safety_zone_clearance_ok": true,
+        "nearest_obstacle_id": "OBST_06",
+        "min_obstacle_clearance_mm": 903.549,
+        "obstacle_clearance_ok": true,
+        "target_association_ok": true,
+        "target_detail": "marker inside port LOAD_IN and port.task_point_id == TP_08",
+        "ok": true
+      },
+      {
+        "id": "TP_09",
+        "name": "Outbound loading point",
+        "kind": "loading_out",
+        "target_id": "LOAD_OUT",
+        "position_mm": [
+          6400.0,
+          3000.0
+        ],
+        "radius_mm": 90.0,
+        "aisle_ids": [
+          "AISLE_EAST"
+        ],
+        "nearest_machine_id": "CNC_04",
+        "nearest_machine_distance_mm": 1471.394,
+        "nearest_safety_zone_id": "SZ_CNC_04",
+        "min_safety_zone_clearance_mm": 764.853,
+        "safety_zone_clearance_ok": true,
+        "nearest_obstacle_id": "OBST_05",
+        "min_obstacle_clearance_mm": 903.549,
+        "obstacle_clearance_ok": true,
+        "target_association_ok": true,
+        "target_detail": "marker inside port LOAD_OUT and port.task_point_id == TP_09",
+        "ok": true
+      },
+      {
+        "id": "TP_10",
+        "name": "AGV charging bay",
+        "kind": "charging",
+        "target_id": null,
+        "position_mm": [
+          1300.0,
+          3000.0
+        ],
+        "radius_mm": 90.0,
+        "aisle_ids": [
+          "AISLE_MAIN"
+        ],
+        "nearest_machine_id": "CNC_01",
+        "nearest_machine_distance_mm": 1450.0,
+        "nearest_safety_zone_id": "SZ_CNC_01",
+        "min_safety_zone_clearance_mm": 750.0,
+        "safety_zone_clearance_ok": true,
+        "nearest_obstacle_id": "OBST_01",
+        "min_obstacle_clearance_mm": 652.122,
+        "obstacle_clearance_ok": true,
+        "target_association_ok": true,
+        "target_detail": "free task point (target_id is null)",
+        "ok": true
+      },
+      {
+        "id": "TP_11",
+        "name": "AGV parking bay",
+        "kind": "parking",
+        "target_id": null,
+        "position_mm": [
+          5700.0,
+          3000.0
+        ],
+        "radius_mm": 90.0,
+        "aisle_ids": [
+          "AISLE_MAIN"
+        ],
+        "nearest_machine_id": "CNC_04",
+        "nearest_machine_distance_mm": 1450.0,
+        "nearest_safety_zone_id": "SZ_CNC_04",
+        "min_safety_zone_clearance_mm": 750.0,
+        "safety_zone_clearance_ok": true,
+        "nearest_obstacle_id": "OBST_02",
+        "min_obstacle_clearance_mm": 902.093,
+        "obstacle_clearance_ok": true,
+        "target_association_ok": true,
+        "target_detail": "free task point (target_id is null)",
+        "ok": true
+      },
+      {
+        "id": "TP_12",
+        "name": "Buffer handover point",
+        "kind": "buffer",
+        "target_id": null,
+        "position_mm": [
+          4400.0,
+          3000.0
+        ],
+        "radius_mm": 90.0,
+        "aisle_ids": [
+          "AISLE_MAIN"
+        ],
+        "nearest_machine_id": "CNC_03",
+        "nearest_machine_distance_mm": 1450.0,
+        "nearest_safety_zone_id": "SZ_CNC_03",
+        "min_safety_zone_clearance_mm": 750.0,
+        "safety_zone_clearance_ok": true,
+        "nearest_obstacle_id": "OBST_02",
+        "min_obstacle_clearance_mm": 616.094,
+        "obstacle_clearance_ok": true,
+        "target_association_ok": true,
+        "target_detail": "free task point (target_id is null)",
+        "ok": true
+      },
+      {
+        "id": "TP_13",
+        "name": "Quality inspection point",
+        "kind": "inspection",
+        "target_id": null,
+        "position_mm": [
+          3000.0,
+          3000.0
+        ],
+        "radius_mm": 90.0,
+        "aisle_ids": [
+          "AISLE_MAIN"
+        ],
+        "nearest_machine_id": "CNC_02",
+        "nearest_machine_distance_mm": 1450.0,
+        "nearest_safety_zone_id": "SZ_CNC_02",
+        "min_safety_zone_clearance_mm": 750.0,
+        "safety_zone_clearance_ok": true,
+        "nearest_obstacle_id": "OBST_01",
+        "min_obstacle_clearance_mm": 1000.391,
+        "obstacle_clearance_ok": true,
+        "target_association_ok": true,
+        "target_detail": "free task point (target_id is null)",
+        "ok": true
+      }
+    ]
+  },
+  "loading_port_associations": {
+    "verified": 2,
+    "total": 2,
+    "issues": [],
+    "wall_openings_mm": {
+      "left": [
+        2500.0,
+        3500.0
+      ],
+      "right": [
+        2500.0,
+        3500.0
+      ]
+    },
+    "links": [
+      {
+        "port_id": "LOAD_IN",
+        "port_type": "inbound",
+        "side": "west",
+        "task_point_id": "TP_08",
+        "task_kind": "loading_in",
+        "task_target_id": "LOAD_IN",
+        "cross_reference_ok": true,
+        "task_marker_inside_port": true,
+        "task_at_port_center": true,
+        "aligned_wall_opening": true,
+        "coincident_aisle_ids": [
+          "AISLE_WEST"
+        ],
+        "ok": true
+      },
+      {
+        "port_id": "LOAD_OUT",
+        "port_type": "outbound",
+        "side": "east",
+        "task_point_id": "TP_09",
+        "task_kind": "loading_out",
+        "task_target_id": "LOAD_OUT",
+        "cross_reference_ok": true,
+        "task_marker_inside_port": true,
+        "task_at_port_center": true,
+        "aligned_wall_opening": true,
+        "coincident_aisle_ids": [
+          "AISLE_EAST"
+        ],
+        "ok": true
+      }
+    ]
+  },
+  "machine_coverage": {
+    "ASM_01": {
+      "sensors": 3,
+      "tasks": 1,
+      "sensor_ids": [
+        "S16",
+        "S17",
+        "S18"
+      ],
+      "task_ids": [
+        "TP_06"
+      ]
+    },
+    "CNC_01": {
+      "sensors": 3,
+      "tasks": 1,
+      "sensor_ids": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "task_ids": [
+        "TP_01"
+      ]
+    },
+    "CNC_02": {
+      "sensors": 3,
+      "tasks": 1,
+      "sensor_ids": [
+        "S04",
+        "S05",
+        "S06"
+      ],
+      "task_ids": [
+        "TP_02"
+      ]
+    },
+    "CNC_03": {
+      "sensors": 3,
+      "tasks": 1,
+      "sensor_ids": [
+        "S07",
+        "S08",
+        "S09"
+      ],
+      "task_ids": [
+        "TP_03"
+      ]
+    },
+    "CNC_04": {
+      "sensors": 3,
+      "tasks": 1,
+      "sensor_ids": [
+        "S10",
+        "S11",
+        "S12"
+      ],
+      "task_ids": [
+        "TP_04"
+      ]
+    },
+    "PACK_01": {
+      "sensors": 3,
+      "tasks": 1,
+      "sensor_ids": [
+        "S19",
+        "S20",
+        "S21"
+      ],
+      "task_ids": [
+        "TP_07"
+      ]
+    },
+    "WELD_01": {
+      "sensors": 3,
+      "tasks": 1,
+      "sensor_ids": [
+        "S13",
+        "S14",
+        "S15"
+      ],
+      "task_ids": [
+        "TP_05"
+      ]
+    }
+  },
+  "geometry_checks": {
+    "machines": {
+      "issues": [],
+      "count": 7
+    },
+    "zones": {
+      "issues": [],
+      "count": 7,
+      "covered": true,
+      "by_machine": {
+        "ASM_01": [
+          "SZ_ASM_01"
+        ],
+        "CNC_01": [
+          "SZ_CNC_01"
+        ],
+        "CNC_02": [
+          "SZ_CNC_02"
+        ],
+        "CNC_03": [
+          "SZ_CNC_03"
+        ],
+        "CNC_04": [
+          "SZ_CNC_04"
+        ],
+        "PACK_01": [
+          "SZ_PACK_01"
+        ],
+        "WELD_01": [
+          "SZ_WELD_01"
+        ]
+      }
+    },
+    "aisles": {
+      "issues": [],
+      "count": 3,
+      "connected": true,
+      "passage_widths_mm": {
+        "AISLE_EAST": 1000.0,
+        "AISLE_MAIN": 1500.0,
+        "AISLE_WEST": 1000.0
+      }
+    },
+    "obstacles": {
+      "issues": [],
+      "count": 7,
+      "aisle_membership": {
+        "OBST_01": [
+          "AISLE_MAIN"
+        ],
+        "OBST_02": [
+          "AISLE_MAIN"
+        ],
+        "OBST_03": [],
+        "OBST_04": [],
+        "OBST_05": [],
+        "OBST_06": [],
+        "OBST_07": []
+      }
+    },
+    "walls": {
+      "issues": [],
+      "count": 6,
+      "envelope_mm": [
+        0.0,
+        0.0,
+        7000.0,
+        6000.0
+      ],
+      "openings_ok": true,
+      "left_gap_mm": [
+        2500.0,
+        3500.0
+      ],
+      "right_gap_mm": [
+        2500.0,
+        3500.0
+      ]
+    }
+  },
+  "factory_data_readback": {
+    "sha256_matches_serialized_bytes": true,
+    "counts_match": true,
+    "sensor_count_21": true,
+    "sensor_assoc_21": true,
+    "machine_count_7": true,
+    "obstacle_count_7": true,
+    "task_count_13": true,
+    "all_task_targets_ok": true,
+    "rules_match": true,
+    "dxf_sha_matches": true,
+    "contract_top_keys": true,
+    "contract_meta_ok": true,
+    "contract_machine_fields": true,
+    "contract_sensor_fields": true,
+    "contract_obstacle_fields": true,
+    "contract_task_fields": true,
+    "contract_zones_channels": true,
+    "contract_spatial_relations": true
+  },
+  "checks": [
+    {
+      "id": "X-01",
+      "group": "extract",
+      "label": "DXF readable; APPID FACTORY_A registered; 8 primary layers carry 6 walls/7 machines/7 obstacles/21 sensors/13 tasks/2 ports/7 zones/3 aisles",
+      "ok": true,
+      "detail": "appid=True, primary_total=66, counts={'A-WALL': 6, 'A-EQPM': 7, 'A-OBST': 7, 'A-SENS': 21, 'A-TASK': 13, 'A-LOAD': 2, 'A-SAFE': 7, 'A-AISLE': 3}, errors=[]"
+    },
+    {
+      "id": "X-02",
+      "group": "extract",
+      "label": "Exactly 66 primary domain entities carry complete XDATA; no duplicates, wrong categories, missing XDATA or stray domain XDATA",
+      "ok": true,
+      "detail": "xdata_entities=66, primary_entities=66, issue_counts={'missing_xdata': 0, 'wrong_entity': 0, 'duplicates': 0, 'unknown_xdata': 0, 'bad_geometry': 0}"
+    },
+    {
+      "id": "X-03",
+      "group": "extract",
+      "label": "XDATA geometry agrees with DXF entity geometry; machine loads, sensor thresholds/types and domain enums agree with factory_rules",
+      "ok": true,
+      "detail": "checked=66, consistent=66, mismatches=[]"
+    },
+    {
+      "id": "X-04",
+      "group": "extract",
+      "label": "FactoryLayout invariants: counts 7/21/7/13/2/7/3/6, unique IDs and valid cross-references",
+      "ok": true,
+      "detail": "counts={'machines': 7, 'sensors': 21, 'obstacles': 7, 'task_points': 13, 'loading_ports': 2, 'safety_zones': 7, 'aisles': 3, 'walls': 6}"
+    },
+    {
+      "id": "X-05",
+      "group": "rules",
+      "label": "7 machines and 21 sensors match factory_rules.py profiles/thresholds/placements (loads 500/500/500/500/300/400/250 kg)",
+      "ok": true,
+      "detail": "machines=7, sensors=21, rule_issues=[]"
+    },
+    {
+      "id": "X-06",
+      "group": "association",
+      "label": "Sensor-machine spatial association 21/21: nearest machine boundary == XDATA machine_id, boundary distance 45.0 mm, 3 sensors per machine, no overlaps",
+      "ok": true,
+      "detail": "verified=21/21, boundary_distance_mm=45.0, per_machine={'ASM_01': 3, 'CNC_01': 3, 'CNC_02': 3, 'CNC_03': 3, 'CNC_04': 3, 'PACK_01': 3, 'WELD_01': 3}, mismatches=[], placement_issues=[]"
+    },
+    {
+      "id": "X-07",
+      "group": "association",
+      "label": "Machine coverage 7/7: each machine owns 3 associated sensors and 1 machine_service task; all 7 service tasks target their nearest machine",
+      "ok": true,
+      "detail": "machine_service=7, service_targets_ok=True, coverage={machine:(sensors,tasks)}={'ASM_01': (3, 1), 'CNC_01': (3, 1), 'CNC_02': (3, 1), 'CNC_03': (3, 1), 'CNC_04': (3, 1), 'PACK_01': (3, 1), 'WELD_01': (3, 1)}"
+    },
+    {
+      "id": "X-08",
+      "group": "association",
+      "label": "Loading ports LOAD_IN/LOAD_OUT <-> TP_08/TP_09 cross-linked, markers at port centers, aligned with wall openings y=2500..3500 and west/east approach aisles",
+      "ok": true,
+      "detail": "verified=2/2, links=[{'port': 'LOAD_IN', 'task': 'TP_08', 'ok': True}, {'port': 'LOAD_OUT', 'task': 'TP_09', 'ok': True}], issues=[]"
+    },
+    {
+      "id": "X-09",
+      "group": "layout",
+      "label": "13 task points: valid targets (7 machine / 2 loading / 4 free), fully inside aisles, clear of machines, >=200 mm from safety zones and >=400 mm from obstacles",
+      "ok": true,
+      "detail": "tasks=13, machine=7, loading=2, free=4, min_safety_zone_clearance=250.0 mm (>=200), min_obstacle_clearance=500.308 mm (>=400), placement_issues=[], target_issues=[]"
+    },
+    {
+      "id": "X-10",
+      "group": "layout",
+      "label": "7 safety zones: one per machine (SZ_<machine_id>), attached to machine front edge, disjoint from machines/ports/aisles/tasks/obstacles",
+      "ok": true,
+      "detail": "zones=7, covered=True, issues=[]"
+    },
+    {
+      "id": "X-11",
+      "group": "layout",
+      "label": "3 connected aisles inside interior: passage width >=1000 mm (main 1500 mm, door approaches 1000 mm), clear of machines and safety zones",
+      "ok": true,
+      "detail": "aisles=3, connected=True, passage_widths_mm={'AISLE_EAST': 1000.0, 'AISLE_MAIN': 1500.0, 'AISLE_WEST': 1000.0}, issues=[]"
+    },
+    {
+      "id": "X-12",
+      "group": "layout",
+      "label": "7 obstacles (2 pillars in main aisle + pallets/cabinet/waste/forklift): valid types, inside interior, pairwise disjoint, clear of machines/zones/ports/tasks",
+      "ok": true,
+      "detail": "obstacles=7, in_main_aisle=['OBST_01', 'OBST_02'], issues=[]"
+    },
+    {
+      "id": "X-13",
+      "group": "layout",
+      "label": "Facility envelope 7000x6000 mm enclosed by 6 wall segments (150 mm); west/east loading openings y=2500..3500 match LOAD_IN/LOAD_OUT",
+      "ok": true,
+      "detail": "walls=6, envelope=[0.0, 0.0, 7000.0, 6000.0], openings(left,right)=([2500.0, 3500.0],[2500.0, 3500.0]), issues=[]"
+    },
+    {
+      "id": "X-14",
+      "group": "data",
+      "label": "factory_data.json is deterministic: two independent assemblies from the same DXF are byte-identical (fixed meta.generated_at; no runtime timestamps)",
+      "ok": true,
+      "detail": "bytes=67131, sha256=c19cd57241901262db2cb41930f894f1e0a18e1a2fec819b665b3905f2c25116"
+    },
+    {
+      "id": "X-15",
+      "group": "data",
+      "label": "factory_data.json written (UTF-8) and re-parsed: sha256, counts, 21/21 sensor association, 13 task targets, rules snapshot, DXF sha256 and user contract aliases consistent",
+      "ok": true,
+      "detail": "path=factory_data.json, bytes=67131, sha256=c19cd57241901262db2cb41930f894f1e0a18e1a2fec819b665b3905f2c25116, checks={'sha256_matches_serialized_bytes': True, 'counts_match': True, 'sensor_count_21': True, 'sensor_assoc_21': True, 'machine_count_7': True, 'obstacle_count_7': True, 'task_count_13': True, 'all_task_targets_ok': True, 'rules_match': True, 'dxf_sha_matches': True, 'contract_top_keys': True, 'contract_meta_ok': True, 'contract_machine_fields': True, 'contract_sensor_fields': True, 'contract_obstacle_fields': True, 'contract_task_fields': True, 'contract_zones_channels': True, 'contract_spatial_relations': True}"
+    }
+  ],
+  "passed": 15,
+  "failed": 0,
+  "errors": 0,
+  "ok": true,
+  "summary": "15 passed / 0 failed; factory_data.json extracted from DXF XDATA (APPID FACTORY_A)"
+}
