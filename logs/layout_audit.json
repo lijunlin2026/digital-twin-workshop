@@ -1,0 +1,522 @@
+{
+  "schema_version": "1.0",
+  "role": "A",
+  "stage": "layout",
+  "dxf": "cad/factory_layout.dxf",
+  "preview": "cad/factory_layout_preview.png",
+  "generated_at": "2026-12-29T11:05:59Z",
+  "dxf_bytes": 126574,
+  "dxf_sha256": "c0d5fc9e92ff046d07be1fb8f5b037a7a1e00be7c858a4bfdf01378f9b90bfc3",
+  "metrics": {
+    "entity_count": 342,
+    "dxf_version": "AC1024",
+    "insunits": 4,
+    "layers_protocol": 13,
+    "layers_used": [
+      "A-AISLE",
+      "A-DIM",
+      "A-EQPM",
+      "A-FRAME",
+      "A-LOAD",
+      "A-OBST",
+      "A-SAFE",
+      "A-SENS",
+      "A-TABLE",
+      "A-TASK",
+      "A-TEXT",
+      "A-TITLE",
+      "A-WALL"
+    ],
+    "domain_entity_count": 66,
+    "xdata_entity_count": 66,
+    "counts": {
+      "AISLE": 3,
+      "LOADING_PORT": 2,
+      "MACHINE": 7,
+      "OBSTACLE": 7,
+      "SAFETY_ZONE": 7,
+      "SENSOR": 21,
+      "TASK": 13,
+      "WALL": 6
+    },
+    "text_count": 207,
+    "text_heights_mm": [
+      1.8,
+      2.5,
+      5.0
+    ],
+    "text_overlap_pairs": 0,
+    "title_bbox_paper_mm": [
+      112.0,
+      5.0,
+      292.0,
+      61.0
+    ],
+    "table_union_paper_mm": [
+      187.0,
+      66.6,
+      287.0,
+      198.0
+    ],
+    "factory_paper_mm": [
+      42.0,
+      70.0,
+      182.0,
+      190.0
+    ],
+    "frame_margins_mm": {
+      "left": 25.0,
+      "bottom": 5.0,
+      "right": 5.0,
+      "top": 5.0
+    },
+    "association": {
+      "sensor_verified": 21,
+      "sensor_total": 21,
+      "sensor_links": [
+        {
+          "sensor_id": "S01",
+          "xdata_machine_id": "CNC_01",
+          "nearest_machine_id": "CNC_01",
+          "center_distance_mm": 100.0,
+          "boundary_distance_mm": 45.0,
+          "ok": true
+        },
+        {
+          "sensor_id": "S02",
+          "xdata_machine_id": "CNC_01",
+          "nearest_machine_id": "CNC_01",
+          "center_distance_mm": 100.0,
+          "boundary_distance_mm": 45.0,
+          "ok": true
+        },
+        {
+          "sensor_id": "S03",
+          "xdata_machine_id": "CNC_01",
+          "nearest_machine_id": "CNC_01",
+          "center_distance_mm": 100.0,
+          "boundary_distance_mm": 45.0,
+          "ok": true
+        },
+        {
+          "sensor_id": "S04",
+          "xdata_machine_id": "CNC_02",
+          "nearest_machine_id": "CNC_02",
+          "center_distance_mm": 100.0,
+          "boundary_distance_mm": 45.0,
+          "ok": true
+        },
+        {
+          "sensor_id": "S05",
+          "xdata_machine_id": "CNC_02",
+          "nearest_machine_id": "CNC_02",
+          "center_distance_mm": 100.0,
+          "boundary_distance_mm": 45.0,
+          "ok": true
+        },
+        {
+          "sensor_id": "S06",
+          "xdata_machine_id": "CNC_02",
+          "nearest_machine_id": "CNC_02",
+          "center_distance_mm": 100.0,
+          "boundary_distance_mm": 45.0,
+          "ok": true
+        },
+        {
+          "sensor_id": "S07",
+          "xdata_machine_id": "CNC_03",
+          "nearest_machine_id": "CNC_03",
+          "center_distance_mm": 100.0,
+          "boundary_distance_mm": 45.0,
+          "ok": true
+        },
+        {
+          "sensor_id": "S08",
+          "xdata_machine_id": "CNC_03",
+          "nearest_machine_id": "CNC_03",
+          "center_distance_mm": 100.0,
+          "boundary_distance_mm": 45.0,
+          "ok": true
+        },
+        {
+          "sensor_id": "S09",
+          "xdata_machine_id": "CNC_03",
+          "nearest_machine_id": "CNC_03",
+          "center_distance_mm": 100.0,
+          "boundary_distance_mm": 45.0,
+          "ok": true
+        },
+        {
+          "sensor_id": "S10",
+          "xdata_machine_id": "CNC_04",
+          "nearest_machine_id": "CNC_04",
+          "center_distance_mm": 100.0,
+          "boundary_distance_mm": 45.0,
+          "ok": true
+        },
+        {
+          "sensor_id": "S11",
+          "xdata_machine_id": "CNC_04",
+          "nearest_machine_id": "CNC_04",
+          "center_distance_mm": 100.0,
+          "boundary_distance_mm": 45.0,
+          "ok": true
+        },
+        {
+          "sensor_id": "S12",
+          "xdata_machine_id": "CNC_04",
+          "nearest_machine_id": "CNC_04",
+          "center_distance_mm": 100.0,
+          "boundary_distance_mm": 45.0,
+          "ok": true
+        },
+        {
+          "sensor_id": "S13",
+          "xdata_machine_id": "WELD_01",
+          "nearest_machine_id": "WELD_01",
+          "center_distance_mm": 100.0,
+          "boundary_distance_mm": 45.0,
+          "ok": true
+        },
+        {
+          "sensor_id": "S14",
+          "xdata_machine_id": "WELD_01",
+          "nearest_machine_id": "WELD_01",
+          "center_distance_mm": 100.0,
+          "boundary_distance_mm": 45.0,
+          "ok": true
+        },
+        {
+          "sensor_id": "S15",
+          "xdata_machine_id": "WELD_01",
+          "nearest_machine_id": "WELD_01",
+          "center_distance_mm": 100.0,
+          "boundary_distance_mm": 45.0,
+          "ok": true
+        },
+        {
+          "sensor_id": "S16",
+          "xdata_machine_id": "ASM_01",
+          "nearest_machine_id": "ASM_01",
+          "center_distance_mm": 100.0,
+          "boundary_distance_mm": 45.0,
+          "ok": true
+        },
+        {
+          "sensor_id": "S17",
+          "xdata_machine_id": "ASM_01",
+          "nearest_machine_id": "ASM_01",
+          "center_distance_mm": 100.0,
+          "boundary_distance_mm": 45.0,
+          "ok": true
+        },
+        {
+          "sensor_id": "S18",
+          "xdata_machine_id": "ASM_01",
+          "nearest_machine_id": "ASM_01",
+          "center_distance_mm": 100.0,
+          "boundary_distance_mm": 45.0,
+          "ok": true
+        },
+        {
+          "sensor_id": "S19",
+          "xdata_machine_id": "PACK_01",
+          "nearest_machine_id": "PACK_01",
+          "center_distance_mm": 100.0,
+          "boundary_distance_mm": 45.0,
+          "ok": true
+        },
+        {
+          "sensor_id": "S20",
+          "xdata_machine_id": "PACK_01",
+          "nearest_machine_id": "PACK_01",
+          "center_distance_mm": 100.0,
+          "boundary_distance_mm": 45.0,
+          "ok": true
+        },
+        {
+          "sensor_id": "S21",
+          "xdata_machine_id": "PACK_01",
+          "nearest_machine_id": "PACK_01",
+          "center_distance_mm": 100.0,
+          "boundary_distance_mm": 45.0,
+          "ok": true
+        }
+      ]
+    },
+    "min_task_safety_zone_clearance_mm": 250.0,
+    "min_task_obstacle_clearance_mm": 500.308,
+    "machine_coverage": {
+      "CNC_01": [
+        3,
+        1
+      ],
+      "CNC_02": [
+        3,
+        1
+      ],
+      "CNC_03": [
+        3,
+        1
+      ],
+      "CNC_04": [
+        3,
+        1
+      ],
+      "WELD_01": [
+        3,
+        1
+      ],
+      "ASM_01": [
+        3,
+        1
+      ],
+      "PACK_01": [
+        3,
+        1
+      ]
+    }
+  },
+  "preview_sha256": "d68ab652cf211efa638d823517cddb82e557ce74b9a841228310f2a88b8aacfb",
+  "preview_bytes": 392697,
+  "preview_size_px": [
+    2338,
+    1653
+  ],
+  "passed": 33,
+  "failed": 0,
+  "errors": 0,
+  "checks": [
+    {
+      "id": "DXF-01",
+      "group": "dxf",
+      "label": "DXF R2010 / mm units / metric",
+      "ok": true,
+      "detail": "version=AC1024, $INSUNITS=4, $MEASUREMENT=1"
+    },
+    {
+      "id": "DXF-02",
+      "group": "dxf",
+      "label": "13 protocol layers match GB/T layer/linetype/lineweight spec",
+      "ok": true,
+      "detail": "layers=13, errors=[]"
+    },
+    {
+      "id": "DXF-03",
+      "group": "dxf",
+      "label": "Entities use only protocol layers and valid linetypes",
+      "ok": true,
+      "detail": "stray=[], bad_linetypes=[]"
+    },
+    {
+      "id": "DXF-04",
+      "group": "dxf",
+      "label": "APPID FACTORY_A registered; 66 domain entities carry complete XDATA",
+      "ok": true,
+      "detail": "appid=True, xdata_entities=66, primary=66, missing=0, wrong=0, dup=0"
+    },
+    {
+      "id": "DXF-05",
+      "group": "dxf",
+      "label": "Domain inventory: 7 machines / 21 sensors / 7 obstacles / 13 tasks / 2 ports / 7 safety zones / 3 aisles / 6 walls",
+      "ok": true,
+      "detail": "errors=[], primary_xdata=66"
+    },
+    {
+      "id": "DXF-06",
+      "group": "dxf",
+      "label": "DXF geometry equals layout_generator.build_layout_data() (canonical layout source)",
+      "ok": true,
+      "detail": "matched=66/66, mismatches=[]"
+    },
+    {
+      "id": "DXF-07",
+      "group": "dxf",
+      "label": "XDATA geometry, thresholds and load limits agree with DXF entities and rules",
+      "ok": true,
+      "detail": "checked=94, consistent=94, errors=[]"
+    },
+    {
+      "id": "DXF-08",
+      "group": "dxf",
+      "label": "Standard text style uses simfang.ttf; all TEXT use Standard style",
+      "ok": true,
+      "detail": "font=simfang.ttf, non_standard=[]"
+    },
+    {
+      "id": "DXF-09",
+      "group": "dxf",
+      "label": "GB/T 14691 preferred text heights (paper mm), minimum 1.8 mm",
+      "ok": true,
+      "detail": "heights_mm=[1.8, 2.5, 5.0], invalid=[]"
+    },
+    {
+      "id": "DXF-10",
+      "group": "dxf",
+      "label": "ezdxf structural audit reports 0 errors",
+      "ok": true,
+      "detail": "errors=0 []"
+    },
+    {
+      "id": "FRM-01",
+      "group": "frame",
+      "label": "A4 297x210 mm landscape frame; margins left 25 mm, others 5 mm (GB/T 14689)",
+      "ok": true,
+      "detail": "boxes=[[0.0, 0.0, 297.0, 210.0], [25.0, 5.0, 292.0, 205.0]], margins={'left': 25.0, 'bottom': 5.0, 'right': 5.0, 'top': 5.0}"
+    },
+    {
+      "id": "FRM-02",
+      "group": "frame",
+      "label": "Title block 180x56 mm at bottom-right of inner frame (GB/T 10609.1)",
+      "ok": true,
+      "detail": "title_bbox_paper_mm=[112.0, 5.0, 292.0, 61.0]"
+    },
+    {
+      "id": "FRM-03",
+      "group": "frame",
+      "label": "Title block contains title, drawing no., scale, sheet, project, sign-off, rev, date",
+      "ok": true,
+      "detail": "texts=19, missing=[], outside=[]"
+    },
+    {
+      "id": "FRM-04",
+      "group": "frame",
+      "label": "Right-side data panel/table block lies inside frame, clear of title block and layout",
+      "ok": true,
+      "detail": "entities=50, union_paper_mm=[187.0, 66.6, 287.0, 198.0]"
+    },
+    {
+      "id": "FRM-05",
+      "group": "frame",
+      "label": "All TEXT bounding boxes lie inside inner frame",
+      "ok": true,
+      "detail": "texts=207, outside=[]"
+    },
+    {
+      "id": "FRM-06",
+      "group": "frame",
+      "label": "No overlap among all TEXT/TITLE/TABLE/LABEL bounding boxes (conservative width)",
+      "ok": true,
+      "detail": "texts=207, overlaps=0 []"
+    },
+    {
+      "id": "FRM-07",
+      "group": "frame",
+      "label": "Overall dimensions 7000 and 6000 annotated on A-DIM",
+      "ok": true,
+      "detail": "texts=['6000', '7000'], dim_lines=10"
+    },
+    {
+      "id": "GEO-01",
+      "group": "layout",
+      "label": "Facility envelope 7000x6000 mm, 6 wall segments (150 mm), loading openings y=2500..3500",
+      "ok": true,
+      "detail": "walls=6, bbox=(0.0, 0.0, 7000.0, 6000.0), overlap=False, opening_ok=True"
+    },
+    {
+      "id": "GEO-02",
+      "group": "layout",
+      "label": "7 machines inside interior and pairwise non-overlapping",
+      "ok": true,
+      "detail": "machines=7, outside=[], overlaps=[]"
+    },
+    {
+      "id": "GEO-03",
+      "group": "layout",
+      "label": "7 obstacles inside interior, valid geometry, pairwise non-overlapping",
+      "ok": true,
+      "detail": "obstacles=7, outside=[], overlaps=[]"
+    },
+    {
+      "id": "GEO-04",
+      "group": "layout",
+      "label": "Machines and obstacles do not overlap (7x7 pairs checked)",
+      "ok": true,
+      "detail": "pairs=49, overlapping=[]"
+    },
+    {
+      "id": "GEO-05",
+      "group": "layout",
+      "label": "2 loading ports align with wall openings, inside interior, clear of machines/obstacles/zones",
+      "ok": true,
+      "detail": "ports=2, aligned=True, overlaps=[]"
+    },
+    {
+      "id": "GEO-06",
+      "group": "layout",
+      "label": "7 safety zones: one per machine, attached to machine front, clear of obstacles/ports/aisles/tasks",
+      "ok": true,
+      "detail": "zones=7, issues=[], overlaps={zones:[], obst:[], ports:[], aisles:[], tasks:[]}"
+    },
+    {
+      "id": "GEO-07",
+      "group": "layout",
+      "label": "3 connected aisles: passage width >=1000 mm (main aisle 1500 mm, door approaches 1000 mm), clear of machines/safety zones",
+      "ok": true,
+      "detail": "aisles=3, az_bad=[], overlaps=[], connected=True, blocked=[], main_width=1500.0"
+    },
+    {
+      "id": "GEO-08",
+      "group": "layout",
+      "label": "13 task markers fully inside aisles/interior, clear of machines/obstacles/safety zones/each other",
+      "ok": true,
+      "detail": "tasks=13, outside=[], not_in_aisle=[], overlaps={machines:[], obst:[], zones:[], tasks:[]}"
+    },
+    {
+      "id": "GEO-09",
+      "group": "layout",
+      "label": "Task center to safety-zone clearance >= 200 mm",
+      "ok": true,
+      "detail": "min=250.0 mm (TP_01 vs SZ_CNC_01)"
+    },
+    {
+      "id": "GEO-10",
+      "group": "layout",
+      "label": "Task center to obstacle edge clearance >= 400 mm",
+      "ok": true,
+      "detail": "min=500.3 mm (TP_07 vs OBST_02)"
+    },
+    {
+      "id": "GEO-11",
+      "group": "layout",
+      "label": "Loading tasks TP_08/TP_09 lie inside LOAD_IN/LOAD_OUT and cross-reference ports",
+      "ok": true,
+      "detail": "loading_tasks=['TP_08', 'TP_09'], issues=[]"
+    },
+    {
+      "id": "GEO-12",
+      "group": "layout",
+      "label": "21 sensors: inside interior, clear of machines/obstacles/zones/tasks and each other, 3 per machine",
+      "ok": true,
+      "detail": "sensors=21, issues=[], overlaps=[]"
+    },
+    {
+      "id": "GEO-13",
+      "group": "layout",
+      "label": "Sensor-machine spatial association 21/21 by nearest machine boundary distance",
+      "ok": true,
+      "detail": "verified=21/21, boundary_distance_mm=45.0, mismatches=[]"
+    },
+    {
+      "id": "GEO-14",
+      "group": "layout",
+      "label": "Each machine has 3 sensors + 1 service task; all 7 service tasks target their nearest machine",
+      "ok": true,
+      "detail": "coverage={machine:(sensors,tasks)}={'CNC_01': (3, 1), 'CNC_02': (3, 1), 'CNC_03': (3, 1), 'CNC_04': (3, 1), 'WELD_01': (3, 1), 'ASM_01': (3, 1), 'PACK_01': (3, 1)}, target_issues=[]"
+    },
+    {
+      "id": "REN-01",
+      "group": "render",
+      "label": "Preview PNG rendered from DXF exists with landscape A4 aspect (~297:210), >=2000 px wide",
+      "ok": true,
+      "detail": "format=PNG, size_px=[2338, 1653], bytes=392697"
+    },
+    {
+      "id": "REN-02",
+      "group": "render",
+      "label": "Preview PNG has non-trivial rendered content (file size and color variety)",
+      "ok": true,
+      "detail": "bytes=392697, colors_128x90=478"
+    }
+  ]
+}
