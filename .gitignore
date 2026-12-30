@@ -9,6 +9,8 @@ __pycache__/
 
 # ---------- 运行后自动生成的中间文件（可以重新生成） ----------
 build/
+Output_Data/build/
+CAD_Models/batch_output/
 
 # ---------- 日志 / 临时文件 ----------
 *.log
