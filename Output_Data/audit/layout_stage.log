@@ -1,0 +1,44 @@
+ROLE A / LAYOUT STAGE AUDIT LOG
+generated_at : 2026-12-30T05:07:46Z
+dxf          : CAD_Models/factory_layout.dxf
+dxf_sha256   : c0d5fc9e92ff046d07be1fb8f5b037a7a1e00be7c858a4bfdf01378f9b90bfc3
+preview      : Output_Data/factory_layout_preview.png
+result       : 33 passed / 0 failed
+
+CHECKS:
+[PASS] DXF-01  DXF R2010 / mm units / metric  version=AC1024, $INSUNITS=4, $MEASUREMENT=1
+[PASS] DXF-02  13 protocol layers match GB/T layer/linetype/lineweight spec  layers=13, errors=[]
+[PASS] DXF-03  Entities use only protocol layers and valid linetypes  stray=[], bad_linetypes=[]
+[PASS] DXF-04  APPID FACTORY_A registered; 66 domain entities carry complete XDATA  appid=True, xdata_entities=66, primary=66, missing=0, wrong=0, dup=0
+[PASS] DXF-05  Domain inventory: 7 machines / 21 sensors / 7 obstacles / 13 tasks / 2 ports / 7 safety zones / 3 aisles / 6 walls  errors=[], primary_xdata=66
+[PASS] DXF-06  DXF geometry equals layout_generator.build_layout_data() (canonical layout source)  matched=66/66, mismatches=[]
+[PASS] DXF-07  XDATA geometry, thresholds and load limits agree with DXF entities and rules  checked=94, consistent=94, errors=[]
+[PASS] DXF-08  Standard text style uses simfang.ttf; all TEXT use Standard style  font=simfang.ttf, non_standard=[]
+[PASS] DXF-09  GB/T 14691 preferred text heights (paper mm), minimum 1.8 mm  heights_mm=[1.8, 2.5, 5.0], invalid=[]
+[PASS] DXF-10  ezdxf structural audit reports 0 errors  errors=0 []
+[PASS] FRM-01  A4 297x210 mm landscape frame; margins left 25 mm, others 5 mm (GB/T 14689)  boxes=[[0.0, 0.0, 297.0, 210.0], [25.0, 5.0, 292.0, 205.0]], margins={'left': 25.0, 'bottom': 5.0, 'right': 5.0, 'top': 5.0}
+[PASS] FRM-02  Title block 180x56 mm at bottom-right of inner frame (GB/T 10609.1)  title_bbox_paper_mm=[112.0, 5.0, 292.0, 61.0]
+[PASS] FRM-03  Title block contains title, drawing no., scale, sheet, project, sign-off, rev, date  texts=19, missing=[], outside=[]
+[PASS] FRM-04  Right-side data panel/table block lies inside frame, clear of title block and layout  entities=50, union_paper_mm=[187.0, 66.6, 287.0, 198.0]
+[PASS] FRM-05  All TEXT bounding boxes lie inside inner frame  texts=207, outside=[]
+[PASS] FRM-06  No overlap among all TEXT/TITLE/TABLE/LABEL bounding boxes (conservative width)  texts=207, overlaps=0 []
+[PASS] FRM-07  Overall dimensions 7000 and 6000 annotated on A-DIM  texts=['6000', '7000'], dim_lines=10
+[PASS] GEO-01  Facility envelope 7000x6000 mm, 6 wall segments (150 mm), loading openings y=2500..3500  walls=6, bbox=(0.0, 0.0, 7000.0, 6000.0), overlap=False, opening_ok=True
+[PASS] GEO-02  7 machines inside interior and pairwise non-overlapping  machines=7, outside=[], overlaps=[]
+[PASS] GEO-03  7 obstacles inside interior, valid geometry, pairwise non-overlapping  obstacles=7, outside=[], overlaps=[]
+[PASS] GEO-04  Machines and obstacles do not overlap (7x7 pairs checked)  pairs=49, overlapping=[]
+[PASS] GEO-05  2 loading ports align with wall openings, inside interior, clear of machines/obstacles/zones  ports=2, aligned=True, overlaps=[]
+[PASS] GEO-06  7 safety zones: one per machine, attached to machine front, clear of obstacles/ports/aisles/tasks  zones=7, issues=[], overlaps={zones:[], obst:[], ports:[], aisles:[], tasks:[]}
+[PASS] GEO-07  3 connected aisles: passage width >=1000 mm (main aisle 1500 mm, door approaches 1000 mm), clear of machines/safety zones  aisles=3, az_bad=[], overlaps=[], connected=True, blocked=[], main_width=1500.0
+[PASS] GEO-08  13 task markers fully inside aisles/interior, clear of machines/obstacles/safety zones/each other  tasks=13, outside=[], not_in_aisle=[], overlaps={machines:[], obst:[], zones:[], tasks:[]}
+[PASS] GEO-09  Task center to safety-zone clearance >= 200 mm  min=250.0 mm (TP_01 vs SZ_CNC_01)
+[PASS] GEO-10  Task center to obstacle edge clearance >= 400 mm  min=500.3 mm (TP_07 vs OBST_02)
+[PASS] GEO-11  Loading tasks TP_08/TP_09 lie inside LOAD_IN/LOAD_OUT and cross-reference ports  loading_tasks=['TP_08', 'TP_09'], issues=[]
+[PASS] GEO-12  21 sensors: inside interior, clear of machines/obstacles/zones/tasks and each other, 3 per machine  sensors=21, issues=[], overlaps=[]
+[PASS] GEO-13  Sensor-machine spatial association 21/21 by nearest machine boundary distance  verified=21/21, boundary_distance_mm=45.0, mismatches=[]
+[PASS] GEO-14  Each machine has 3 sensors + 1 service task; all 7 service tasks target their nearest machine  coverage={machine:(sensors,tasks)}={'CNC_01': (3, 1), 'CNC_02': (3, 1), 'CNC_03': (3, 1), 'CNC_04': (3, 1), 'WELD_01': (3, 1), 'ASM_01': (3, 1), 'PACK_01': (3, 1)}, target_issues=[]
+[PASS] REN-01  Preview PNG rendered from DXF exists with landscape A4 aspect (~297:210), >=2000 px wide  format=PNG, size_px=[2338, 1653], bytes=392697
+[PASS] REN-02  Preview PNG has non-trivial rendered content (file size and color variety)  bytes=392697, colors_128x90=478
+
+EXTRACTION: PASS | passed=15 failed=0 | sensors=21/21 | factory_data_sha256=9965bf2ed8b84877b75de5ccc4dea43c220e61953f97d0cba3fde4119eedc861
+NAV GRID: PASS | dir=Output_Data/build/factory | shape=[36, 41] | free_ratio=0.1389 | pois={'charger': [[1.3, 3.0]]}

@@ -195,10 +195,12 @@ def main(argv=None):
     ap.add_argument("--battery", type=float, default=100.0)
     ap.add_argument("--host", default=None)
     ap.add_argument("--port", type=int, default=None)
+    ap.add_argument("--build", default=None,
+                    help="地图目录（默认 build/；成员 A 工厂布局可传 build/factory）")
     args = ap.parse_args(argv)
 
     AgvSim(args.id, args.x, args.y, args.yaw, args.speed, args.battery,
-           args.host, args.port).run()
+           args.host, args.port, build_dir=args.build).run()
 
 
 if __name__ == "__main__":

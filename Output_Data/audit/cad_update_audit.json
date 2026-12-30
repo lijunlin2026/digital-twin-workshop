@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "appid": "FACTORY_A",
+  "audit_path": "Output_Data/audit/cad_update_audit.json",
+  "updates": [
+    {
+      "seq": 1,
+      "timestamp": "2026-12-30T05:07:40Z",
+      "action": "generate_layout_dxf",
+      "status": "ok",
+      "path": "CAD_Models/factory_layout.dxf",
+      "bytes": 126574,
+      "sha256": "c0d5fc9e92ff046d07be1fb8f5b037a7a1e00be7c858a4bfdf01378f9b90bfc3",
+      "dxfversion": "AC1024",
+      "insunits": 4,
+      "measurement": 1,
+      "entity_count": 342,
+      "xdata_entity_count": 66,
+      "xdata_entities_by_entity": {
+        "AISLE": 3,
+        "LOADING_PORT": 2,
+        "MACHINE": 7,
+        "OBSTACLE": 7,
+        "SAFETY_ZONE": 7,
+        "SENSOR": 21,
+        "TASK": 13,
+        "WALL": 6
+      },
+      "layers_used": [
+        "A-AISLE",
+        "A-DIM",
+        "A-EQPM",
+        "A-FRAME",
+        "A-LOAD",
+        "A-OBST",
+        "A-SAFE",
+        "A-SENS",
+        "A-TABLE",
+        "A-TASK",
+        "A-TEXT",
+        "A-TITLE",
+        "A-WALL"
+      ],
+      "audit_reset": true,
+      "role": "A",
+      "stage": "layout",
+      "factory_mm": [
+        7000.0,
+        6000.0
+      ],
+      "counts": {
+        "machines": 7,
+        "sensors": 21,
+        "obstacles": 7,
+        "task_points": 13,
+        "loading_ports": 2,
+        "safety_zones": 7,
+        "aisles": 3,
+        "walls": 6
+      },
+      "layout_generator": "Python_Scripts/layout_generator.py"
+    }
+  ],
+  "updated_at": "2026-12-30T05:07:40Z",
+  "summary": {
+    "updates": 1,
+    "dxf_updates": 1,
+    "dwg_exported": false,
+    "errors": 0,
+    "last_status": "ok"
+  }
+}

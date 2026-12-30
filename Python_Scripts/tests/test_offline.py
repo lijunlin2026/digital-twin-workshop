@@ -3,7 +3,7 @@
 A 角色 —— 离线自测（不需要 MQTT，答辩前 30 秒跑一遍，证明算法链是好的）
 
 命令：
-    python tests/test_offline.py
+    python Python_Scripts/tests/test_offline.py
 
 覆盖：
     T1 DXF 能解析、地图能栅格化

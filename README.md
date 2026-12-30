@@ -118,6 +118,18 @@ flowchart LR
 | `Python_Scripts/tests/test_offline.py` | 离线自测（16 项断言） | 不联网、不装 MQTT 也能跑 |
 | `Python_Scripts/tests/test_parts_offline.py` | 齿轮箱 2D/3D 与零件库离线测试（8 项） | 不打开 AutoCAD 也能跑 |
 
+| `Python_Scripts/layout_generator.py` | 成员 A：7000×6000 mm 工厂布局 → DXF/预览/审计/数据/导航栅格 | ezdxf + matplotlib |
+
+| `Python_Scripts/dxf_extractor.py` | 成员 A：DXF XDATA → `Output_Data/factory_data.json` + 提取审计 | 空间关联、确定性输出 |
+
+| `Python_Scripts/cad_gateway.py` | 成员 A：DXF 读写、XDATA、空间查询、可选 DWG 导出 | ezdxf XDATA |
+
+| `Python_Scripts/factory_map_adapter.py` | 成员 A 数据 → B/C/D 导航栅格（`Output_Data/build/factory/`） | `grid_map.build_map` |
+
+| `Python_Scripts/factory_rules.py` / `domain_model.py` | 成员 A：规则阈值 / 工厂数据模型 | dataclass、规则校验 |
+
+| `Python_Scripts/tests/verify_role_a.py` / `test_member_a_layout.py` | 成员 A 验收：20 项独立验收 + 6 项 pytest | 不打开 AutoCAD 也能跑 |
+
 
 
 ---
@@ -257,6 +269,32 @@ python Python_Scripts\run_demo.py
 
 
 
+### 3.6 成员 A：工厂布局与数据提取（可选）
+
+
+
+成员 A 的脚本把 7000×6000 mm 工厂布局生成到 `CAD_Models/factory_layout.dxf`，
+
+并输出 `Output_Data/factory_data.json`、预览图和 `Output_Data/audit/` 审计：
+
+
+
+```powershell
+
+.\.venv\Scripts\python.exe Python_Scripts\layout_generator.py
+
+.\.venv\Scripts\python.exe Python_Scripts\tests\verify_role_a.py --no-log
+
+.\.venv\Scripts\python.exe -m pytest Python_Scripts\tests\test_member_a_layout.py -q
+
+```
+
+
+
+详细说明见 [`Documentation/09_member_a_layout_and_data_extraction.md`](Documentation/09_member_a_layout_and_data_extraction.md)。
+
+
+
 ---
 
 
@@ -266,7 +304,7 @@ python Python_Scripts\run_demo.py
 ```
 Capstone_GroupX/                         ← 仓库根目录（本地：D:\Capstone_GroupX）
 ├─ README.md                             本文件：项目介绍 + 角色分工 + 项目计划
-├─ requirements.txt                      Python 依赖（ezdxf / numpy / paho-mqtt / pillow）
+├─ requirements.txt                      Python 依赖（ezdxf / numpy / paho-mqtt / pillow / matplotlib）
 ├─ requirements-cad.txt                  CAD 角色可选依赖（pyautocad）
 ├─ mosquitto_local.conf                  不装服务时用的 broker 配置（含 allow_anonymous）
 ├─ start_mqtt.cmd / start_demo.cmd       Windows 双击启动脚本（GBK + CRLF）
@@ -278,6 +316,7 @@ Capstone_GroupX/                         ← 仓库根目录（本地：D:\Capst
 │  ├─ gearbox_asm.dxf                    齿轮箱 2D 装配图（主视图全剖，1:2）
 │  ├─ gearbox_asm.pdf                    齿轮箱 A2 工程图 PDF
 │  ├─ gearbox_3d.dwg                     齿轮箱 3D 装配体（AutoCAD 2020）
+│  ├─ factory_layout.dxf                 7000×6000 mm 工厂布局图（成员 A，A4 1:50）
 │  └─ batch_output/                      parts/batch.py 批量生成的零件 DWG（运行时自动创建）
 │
 ├─ Python_Scripts/                       【代码】全部 .py 脚本
@@ -294,10 +333,19 @@ Capstone_GroupX/                         ← 仓库根目录（本地：D:\Capst
 │  ├─ gearbox_3d.py                      C2：读 JSON 订单 → AutoCAD 3D 装配体
 │  ├─ dxf_preview.py                     DXF → PNG 预览 / PDF 工程图
 │  ├─ make_wbs_png.py                    重新生成 Documentation/wbs.png
+│  ├─ layout_generator.py                 成员 A：工厂布局 → DXF/PNG/审计/数据/导航
+│  ├─ dxf_extractor.py                    成员 A：DXF XDATA → Output_Data/factory_data.json
+│  ├─ cad_gateway.py                      成员 A：DXF 读写 / XDATA / 空间查询 / 可选 DWG
+│  ├─ drawing_frame.py                    成员 A：A4 图框 / 标题栏 / 右侧明细栏
+│  ├─ factory_rules.py                    成员 A：规则 / 传感器阈值 / 合法性校验
+│  ├─ domain_model.py                     成员 A：工厂数据模型（dataclass）
+│  ├─ factory_map_adapter.py              成员 A：工厂数据 → B/C/D 导航栅格
 │  ├─ parts/                             零件库（flange/shaft/bracket/gear/housing… + batch.py）
 │  └─ tests/
 │     ├─ test_offline.py                 主程序 16 项离线测试
-│     └─ test_parts_offline.py           齿轮箱 2D/3D 8 项离线测试
+│     ├─ test_parts_offline.py           齿轮箱 2D/3D 8 项离线测试
+│     ├─ test_member_a_layout.py          成员 A 验收（20 项独立验收 + 6 项 pytest）
+│     └─ verify_role_a.py                 成员 A 独立验收脚本（T-01..T-20）
 │
 ├─ Output_Data/                          【数据】JSON / CSV / PNG 产物
 │  ├─ gearbox_order.json                 MES 订单（参数/轴承/箱体/显示方式/BOM）
@@ -308,7 +356,11 @@ Capstone_GroupX/                         ← 仓库根目录（本地：D:\Capst
 │  ├─ gearbox_3d_result.json             MES 订单回执
 │  ├─ gearbox_3d_report.md               3D 生成报告
 │  ├─ gearbox_3d_preview.png             3D 预览截图（1938×1038）
-│  └─ build/                             运行时生成（不入库）：grid.npz / map_meta.json / map_preview.png
+│  ├─ factory_data.json                  成员 A：工厂布局提取数据（mm，确定性）
+│  ├─ factory_layout_preview.png         成员 A：工厂布局 A4 预览图（2338×1653）
+│  ├─ audit/                             成员 A：布局/提取/CAD 审计 JSON + 布局日志
+│  ├─ build/                             运行时生成（不入库）：grid.npz / map_meta.json / map_preview.png
+│  │  └─ factory/                        成员 A 导航栅格（由 factory_data.json 转换）
 │
 └─ Documentation/                        【文档】README 与 PromptLog
    ├─ README.md                          文档导航 + 文件夹说明
@@ -323,7 +375,8 @@ Capstone_GroupX/                         ← 仓库根目录（本地：D:\Capst
    ├─ 05_user_manual.md                  启动顺序、界面说明、操作与故障处理
    ├─ 06_environment_setup.md            装什么、装到 D 盘哪里、怎么验证
    ├─ 07_software_install_guide.md       零基础图文安装教程
-   └─ 08_wbs_and_project_plan.md         WBS（15 个任务）+ 4 个里程碑 + 工时估算 + 分工
+   ├─ 08_wbs_and_project_plan.md         WBS（15 个任务）+ 4 个里程碑 + 工时估算 + 分工
+   └─ 09_member_a_layout_and_data_extraction.md 成员 A：布局设计与数据提取交付说明
 ```
 
 
@@ -419,6 +472,8 @@ Capstone_GroupX/                         ← 仓库根目录（本地：D:\Capst
 | [`Documentation/08_wbs_and_project_plan.md`](Documentation/08_wbs_and_project_plan.md) | **WBS 任务表、4 个里程碑、工时估算、角色分工表** | 提交项目计划 / 老师 |
 | [`Documentation/gearbox_manual.md`](Documentation/gearbox_manual.md) | 齿轮箱 2D/3D 生成说明 + CAD 零件库使用 | CAD 组员 |
 | [`Documentation/prompt_log.md`](Documentation/prompt_log.md) | PromptLog：向 opencode 提问与迭代的过程记录 | 全组 / 老师 |
+| [`Documentation/09_member_a_layout_and_data_extraction.md`](Documentation/09_member_a_layout_and_data_extraction.md) | 成员 A 工厂布局设计、DXF/审计/数据提取与 B/C/D 导航兼容说明 | 全组 / 老师 |
+
 | [`Documentation/README.md`](Documentation/README.md) | 文档导航 + 四个标准文件夹怎么找文件 | 全组 |
 
 

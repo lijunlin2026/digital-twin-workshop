@@ -14,6 +14,8 @@ CAD_Models/batch_output/
 
 # ---------- 日志 / 临时文件 ----------
 *.log
+# 例外：保留成员 A 布局阶段日志（verify_role_a.py 的 T-01 检查需要）
+!Output_Data/audit/layout_stage.log
 *.tmp
 ~$*
 
